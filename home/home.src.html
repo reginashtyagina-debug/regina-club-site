@@ -1,84 +1,206 @@
-<!-- Главная reginashtyagina.ru — черновик по ТЗ от 13.12.2026. Блоки собираются по шагам. -->
+<!-- Главная reginashtyagina.ru: стиль Дарьи Трубаровой, собрано кодом с ровной сеткой. Собирается tools/build-home.py -->
 <style>
 {{FONTS}}
-.rs { --sky: #7BD0EB; --red: #FA1029; --green: #7EAE7C; --ink: #000; --milk: #F8F7F4; --grey: #A7A7A7;
+.rs { --sky: #8FD0E3; --sky2: #6EC6E6; --red: #FA1029; --green: #7EAE7C; --ink: #000; --milk: #F8F7F4; --grey: #EDEBE6;
   --f: "FuturaPT", "tfutura", "RS Futura", Futura, Arial, sans-serif;
-  font-family: var(--f); color: var(--ink); -webkit-font-smoothing: antialiased; overflow: hidden; }
+  position: relative; font-family: var(--f); color: var(--ink); background: var(--sky); overflow: hidden; -webkit-font-smoothing: antialiased; }
 .rs *, .rs *::before, .rs *::after { box-sizing: border-box; }
-.rs :where(h1, h2, h3, p, ul) { margin: 0; padding: 0; }
+.rs :where(h1, h2, h3, p, ul, ol, li, figure) { margin: 0; padding: 0; }
+.rs :where(ul, ol) { list-style: none; }
 .rs img { display: block; max-width: 100%; height: auto; }
-.rs a { color: inherit; }
+.rs a { color: inherit; text-decoration: none; }
+.rs-w { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+.rs-h2 { font-weight: 700; font-size: 56px; line-height: 1; text-transform: uppercase; color: #fff; }
+.rs-lead { margin-top: 14px; font-weight: 400; font-size: 20px; line-height: 1.4; color: #fff; max-width: 720px; }
+.rs-pill { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 20px; font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.rs-pill--k { background: #000; color: #fff; }
+.rs-pill--r { background: var(--red); color: #fff; }
+.rs-pill--w { background: #fff; color: #000; }
+.rs .rs-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 54px; padding: 0 30px; border-radius: 30px;
+  font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: transform .2s, box-shadow .2s; }
+.rs .rs-btn:hover { transform: translateY(-2px); }
+.rs .rs-btn--w { background: #fff; color: var(--red); min-width: 300px; }
+.rs .rs-btn--r { background: var(--red); color: #fff; box-shadow: 0 12px 28px rgba(250,16,41,.3); }
+.rs .rs-btn i { display: grid; place-items: center; width: 38px; height: 38px; margin-left: -18px; border-radius: 50%; background: #fff; color: var(--red); font-style: normal; font-size: 18px; }
 
-/* Первый экран */
-.rs-hero { position: relative; min-height: 900px; background: linear-gradient(180deg, #6EC6E6 0%, #8FD7EE 55%, #BFE7F4 100%); overflow: hidden; }
-.rs-nav { position: absolute; z-index: 5; top: 22px; right: 40px; display: flex; gap: 4px; padding: 5px; border-radius: 30px; background: rgba(255,255,255,.35); backdrop-filter: blur(6px); }
-.rs-nav a { padding: 9px 22px; border-radius: 24px; font-weight: 500; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: #fff; }
+/* 1. Первый экран */
+.rs-hero { position: relative; height: 900px; background: linear-gradient(180deg, var(--sky2) 0%, var(--sky) 60%, #A7DBEC 100%); }
+.rs-nav { position: absolute; z-index: 6; top: 22px; right: 40px; display: flex; gap: 4px; padding: 5px; border-radius: 30px; background: rgba(255,255,255,.4); backdrop-filter: blur(6px); }
+.rs-nav a { padding: 10px 22px; border-radius: 24px; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
 .rs-nav a:first-child { background: var(--red); }
-.rs-logo { position: absolute; z-index: 1; left: 50%; top: 58px; width: calc(100% - 64px); max-width: 1380px; transform: translateX(-50%); }
-.rs-clouds-a { position: absolute; z-index: 1; left: 22%; top: 330px; width: 760px; opacity: .95; }
-.rs-clouds-b { position: absolute; z-index: 1; left: -6%; bottom: -60px; width: 900px; opacity: .9; }
-.rs-apple { position: absolute; z-index: 2; left: 31%; top: 330px; width: 560px; }
-.rs-me { position: absolute; z-index: 3; right: 3%; bottom: 0; width: 400px; }
-.rs-me img { position: relative; width: 100%; }
-.rs-me::before { content: ""; position: absolute; left: -8%; right: -8%; top: 34%; bottom: 0; border-radius: 48px 48px 0 0; background: var(--green); }
-.rs-intro { position: absolute; z-index: 4; left: 56px; top: 330px; width: 440px; }
-.rs-intro h1 { font-weight: 700; font-size: 50px; line-height: 1.04; color: #fff; text-shadow: 0 2px 24px rgba(30,90,120,.18); }
-.rs-intro h1 span { display: block; }
-.rs-intro p { margin-top: 22px; padding: 18px 22px; border-radius: 18px; background: rgba(255,255,255,.9); color: var(--ink); font-weight: 500; font-size: 19px; line-height: 1.4; max-width: 380px; }
-.rs .rs-btn { margin-top: 26px; display: inline-flex; align-items: center; gap: 14px; padding: 8px 26px 8px 8px; border-radius: 40px; background: var(--red); color: #fff;
-  font-weight: 700; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; box-shadow: 0 12px 28px rgba(250,16,41,.3); }
-.rs-btn i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--red); font-style: normal; font-size: 22px; }
+.rs-logo { position: absolute; z-index: 1; left: 50%; top: 70px; width: min(1380px, calc(100% - 60px)); transform: translateX(-50%); }
+.rs-clouds-a { position: absolute; z-index: 1; left: 50%; top: 410px; width: 1100px; transform: translateX(-38%); }
+.rs-clouds-b { position: absolute; z-index: 1; left: -8%; bottom: -120px; width: 760px; opacity: .9; }
+.rs-apple { position: absolute; z-index: 3; left: 50%; bottom: -60px; width: 860px; transform: translateX(-60%); }
+.rs-cta { position: absolute; z-index: 4; left: 40px; top: 360px; }
+.rs-plate { position: absolute; z-index: 4; right: 40px; top: 500px; width: 420px; min-height: 150px; padding: 24px 150px 24px 26px; border-radius: 26px; background: var(--green); color: #fff; }
+.rs-plate h1 { font-weight: 700; font-size: 24px; line-height: 1.1; text-transform: uppercase; }
+.rs-plate p { margin-top: 10px; font-weight: 500; font-size: 15px; line-height: 1.35; }
+.rs-plate img { position: absolute; right: 8px; bottom: 0; width: 140px; }
 
-/* Коротко о Регине */
-.rs-about { position: relative; z-index: 6; margin: -40px 32px 0; padding: 56px 64px; border-radius: 32px; background: #fff; box-shadow: 0 20px 60px rgba(40,110,140,.12);
-  display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
-.rs-about h2 { font-weight: 700; font-size: 40px; line-height: 1.05; text-transform: uppercase; }
-.rs-about h2 small { display: block; margin-top: 14px; font-weight: 500; font-size: 15px; letter-spacing: .14em; color: var(--red); }
-.rs-about p { font-weight: 400; font-size: 24px; line-height: 1.5; }
-.rs-about p b { font-weight: 700; color: var(--red); }
-.rs-wrap { background: linear-gradient(180deg, #BFE7F4, #8FD7EE); padding-bottom: 80px; }
+/* 2. Цифры */
+.rs-nums { position: relative; z-index: 7; margin-top: -70px; }
+.rs-nums__box { display: grid; grid-template-columns: .85fr 1.3fr .85fr; gap: 20px; padding: 24px; border-radius: 30px; background: #fff; }
+.rs-num { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; padding: 26px 28px; border-radius: 22px; overflow: hidden; }
+.rs-num b { display: flex; white-space: nowrap; align-items: flex-start; font-weight: 700; font-size: 76px; line-height: .9; letter-spacing: -.01em; }
+.rs-num b sup { display: grid; place-items: center; width: 30px; height: 30px; margin: -4px 0 0 4px; border-radius: 50%; background: var(--red); color: #fff; font-size: 24px; line-height: 1; }
+.rs-num span { margin-top: 24px; font-weight: 600; font-size: 17px; line-height: 1.3; max-width: 290px; }
+.rs-num--r { background: var(--red); color: #fff; }
+.rs-num--r b sup { background: #fff; color: var(--red); }
+.rs-num--k { background: #000; color: #fff; }
+.rs-num--g { background: var(--grey); }
+.rs-num--g { overflow: visible; }
+.rs-fly { position: absolute; z-index: 9; right: -30px; top: -40px; width: 230px; pointer-events: none; will-change: transform; }
+
+/* 3. Программы */
+.rs-sec { padding: 110px 0 0; }
+.rs-progs { margin-top: 44px; display: grid; gap: 24px; }
+.rs-prog { position: relative; display: grid; grid-template-columns: 1fr 340px; align-items: center; min-height: 340px; padding: 36px 40px; border-radius: 30px; color: #fff; overflow: visible; }
+.rs-prog--r { background: var(--red); } .rs-prog--g { background: var(--green); } .rs-prog--k { background: #000; }
+.rs-prog__pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.rs-prog h3 { margin-top: 22px; font-weight: 700; font-size: 34px; line-height: 1.05; text-transform: uppercase; max-width: 680px; }
+.rs-prog p { margin-top: 14px; font-weight: 500; font-size: 18px; line-height: 1.45; max-width: 660px; }
+.rs-prog .rs-btn { margin-top: 28px; }
+.rs-prog__obj { position: relative; justify-self: center; width: 300px; animation: rs-sway 6s ease-in-out infinite; }
+.rs-prog__obj--wide { width: 340px; }
+@keyframes rs-sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
+.rs-path { margin-top: 24px; display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: center; padding: 22px 30px; border-radius: 24px; background: #fff; }
+.rs-path li { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: center; }
+.rs-path li b { grid-row: span 2; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; font-size: 20px; }
+.rs-path li span { font-weight: 700; font-size: 18px; text-transform: uppercase; }
+.rs-path li i { font-style: normal; font-size: 15px; color: #555; }
+.rs-path em { font-style: normal; font-weight: 700; font-size: 28px; color: var(--red); text-align: center; }
+.rs-path-note { margin-top: 14px; padding: 16px 30px; border-radius: 20px; background: rgba(255,255,255,.55); font-size: 17px; line-height: 1.4; }
+.rs-path-note b { color: var(--red); }
+
+/* Липкое меню после первого экрана */
+.rs-sticky { position: fixed; z-index: 99; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 40px;
+  background: rgba(143,208,227,.85); backdrop-filter: blur(10px); transform: translateY(-110%); transition: transform .3s; }
+.rs-sticky.on { transform: none; }
+.rs-sticky nav { display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: rgba(255,255,255,.45); }
+.rs-sticky nav a { padding: 9px 20px; border-radius: 24px; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.rs-sticky nav a:first-child { background: var(--red); }
+.rs-sticky .rs-btn { height: 44px; padding: 0 22px; font-size: 13px; }
 
 @media (max-width: 900px) {
-  .rs-hero { min-height: 0; padding: 76px 16px 0; }
+  .rs-w { padding: 0 16px; }
+  .rs-h2 { font-size: 36px; }
+  .rs-lead { font-size: 17px; }
+  .rs-hero { height: auto; min-height: 0; padding: 74px 16px 0; }
   .rs-nav { left: 16px; right: 16px; top: 14px; justify-content: space-between; }
-  .rs-nav a { padding: 8px 14px; font-size: 12px; }
+  .rs-nav a { padding: 9px 14px; font-size: 12px; }
   .rs-logo { position: relative; left: 0; top: 0; width: 100%; transform: none; }
-  .rs-intro { position: relative; left: 0; top: 0; width: auto; margin-top: 22px; }
-  .rs-intro h1 { font-size: 34px; }
-  .rs-intro p { font-size: 16px; max-width: none; }
-  .rs-scene { position: relative; height: 420px; margin: 26px -16px 0; }
-  .rs-apple { left: -4%; top: 150px; width: 250px; z-index: 4; }
-  .rs-clouds-a { left: -40%; top: 230px; width: 480px; }
+  .rs-cta { position: relative; left: 0; top: 0; margin-top: 22px; }
+  .rs-plate { position: relative; right: 0; top: 0; width: auto; margin-top: 22px; padding: 20px 130px 20px 20px; }
+  .rs-plate h1 { font-size: 22px; }
+  .rs-plate img { width: 120px; }
+  .rs-scene { position: relative; height: 330px; margin: 0 -16px; }
+  .rs-apple { width: 420px; bottom: -30px; transform: translateX(-50%); }
+  .rs-clouds-a { top: 150px; width: 640px; transform: translateX(-50%); }
   .rs-clouds-b { display: none; }
-  .rs-me { right: 4px; width: 230px; }
-  .rs-about { margin: -24px 12px 0; padding: 32px 22px; grid-template-columns: 1fr; gap: 18px; border-radius: 24px; }
-  .rs-about h2 { font-size: 30px; }
-  .rs-about p { font-size: 18px; }
-  .rs-wrap { padding-bottom: 48px; }
+  .rs-fly { width: 170px; right: -10px; top: -30px; }
+  .rs-sticky { padding: 10px 12px; } .rs-sticky nav a { padding: 8px 12px; font-size: 11px; } .rs-sticky .rs-btn { display: none; }
+  .rs-nums { margin-top: -40px; }
+  .rs-nums__box { grid-template-columns: 1fr; gap: 12px; padding: 12px; border-radius: 24px; }
+  .rs-num { min-height: 170px; padding: 22px; }
+  .rs-num b { font-size: 60px; }
+  .rs-sec { padding-top: 70px; }
+  .rs-prog { grid-template-columns: minmax(0,1fr); padding: 26px 20px; min-height: 0; }
+  .rs-prog > * { min-width: 0; }
+  .rs-prog .rs-pill { white-space: normal; height: auto; min-height: 30px; padding: 6px 14px; line-height: 1.2; }
+  .rs-prog__pills { padding-right: 70px; }
+  .rs-prog h3 { font-size: 26px; }
+  .rs-prog p { font-size: 16px; }
+  .rs-prog .rs-btn--w { min-width: 0; width: 100%; }
+  .rs-prog__obj { position: absolute; right: -6px; top: -34px; width: 84px; }
+  .rs-prog__obj--wide { width: 110px; }
+  .rs-prog h3 { padding-right: 56px; }
+  .rs-path { grid-template-columns: 1fr; row-gap: 8px; padding: 18px 20px; }
+  .rs-path em { transform: rotate(90deg); line-height: 1; }
 }
 </style>
 
 <div class="rs">
+  <div class="rs-sticky" id="rs-sticky"><nav aria-label="Меню"><a href="#rs-programs">Услуги</a><a href="#rs-cases">Кейсы</a><a href="#rs-contacts">Контакты</a></nav><a class="rs-btn rs-btn--r" href="#rs-programs">Выбрать программу</a></div>
   <header class="rs-hero">
-    <nav class="rs-nav" aria-label="Меню"><a href="#products">Услуги</a><a href="#cases">Кейсы</a><a href="#contacts">Контакты</a></nav>
-    <img class="rs-logo" src="{{IMG:logo-white.webp}}" width="1700" height="365" alt="Регина Штягина (shtyagina)">
-    <div class="rs-intro">
-      <h1><span>Регина Штягина:</span> превратите репутацию в&nbsp;доход</h1>
+    <nav class="rs-nav" aria-label="Меню"><a href="#rs-programs">Услуги</a><a href="#rs-cases">Кейсы</a><a href="#rs-contacts">Контакты</a></nav>
+    <img class="rs-logo" src="{{IMG:logo-white.webp}}" width="1686" height="362" alt="Регина Штягина (shtyagina)">
+    <a class="rs-btn rs-btn--r rs-cta" href="#rs-programs"><i aria-hidden="true">↗</i>Выбрать программу</a>
+    <div class="rs-plate">
+      <h1>Превращаю репутацию в&nbsp;деньги</h1>
       <p>Личный бренд, который выводит вас в&nbsp;лидеры рынка. По&nbsp;авторской методике «От&nbsp;Анонима до&nbsp;Звезды»</p>
-      <a class="rs-btn" href="#products"><i aria-hidden="true">↗</i>Выбрать программу</a>
+      <img src="{{IMG:regina-plate.webp}}" width="377" height="650" alt="Регина Штягина">
     </div>
     <div class="rs-scene">
       <img class="rs-clouds-a" src="{{IMG:clouds-a.webp}}" width="1377" height="768" alt="">
       <img class="rs-clouds-b" src="{{IMG:clouds-b.webp}}" width="1377" height="768" alt="">
-      <img class="rs-apple" src="{{IMG:apple.webp}}" width="1100" height="711" alt="">
-      <div class="rs-me"><img src="{{IMG:regina-hero.webp}}" width="373" height="640" alt="Регина Штягина, эксперт по PR и личному бренду"></div>
+      <img class="rs-apple" src="{{IMG:apple.webp}}" width="1002" height="648" alt="">
     </div>
   </header>
 
-  <div class="rs-wrap">
-    <section class="rs-about" aria-labelledby="rs-about-h">
-      <h2 id="rs-about-h">Коротко о&nbsp;Регине<small>REGINA SHTYAGINA</small></h2>
-      <p>Регина Штягина&nbsp;— эксперт по&nbsp;PR и&nbsp;личному бренду, основатель Академии PR и&nbsp;Личного бренда. <b>15&nbsp;лет</b> в&nbsp;PR, <b>7&nbsp;лет</b> владелица PR-агентства R&amp;R. Автор методики «От&nbsp;Анонима до&nbsp;Звезды». Более <b>25&nbsp;000</b> учеников прошли программы Академии. Среди клиентов: Сбербанк, Heineken, МегаФон и&nbsp;другие.</p>
-    </section>
-  </div>
+  <section class="rs-nums" aria-label="Цифры">
+    <div class="rs-w">
+      <div class="rs-nums__box">
+        <div class="rs-num rs-num--r"><b>100<sup>+</sup></b><span>крупных PR-проектов в&nbsp;России, СНГ, Европе, США и&nbsp;Азии</span></div>
+        <div class="rs-num rs-num--k"><b>25&nbsp;000<sup>+</sup></b><span>учеников прошли платные и&nbsp;бесплатные программы</span></div>
+        <div class="rs-num rs-num--g"><img class="rs-fly" id="rs-dart" src="{{IMG:dart.webp}}" width="900" height="609" alt=""><b>15<sup>+</sup></b><span>лет в&nbsp;PR, из&nbsp;них 7&nbsp;лет&nbsp;— своё агентство R&amp;R</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rs-sec" id="rs-programs" aria-labelledby="rs-programs-h">
+    <div class="rs-w">
+      <h2 class="rs-h2" id="rs-programs-h">Программы Академии</h2>
+      <div class="rs-progs">
+        <article class="rs-prog rs-prog--r">
+          <div>
+            <div class="rs-prog__pills"><span class="rs-pill rs-pill--k">Тест-драйв 5&nbsp;490&nbsp;₽</span></div>
+            <h3>Деловой клуб Регины Штягиной</h3>
+            <p>Сообщество предпринимателей, экспертов и&nbsp;медийных лидеров со&nbsp;всего мира. 3–4 встречи с&nbsp;экспертами в&nbsp;месяц: юрист, ИИ-стратег, визуальный маркетолог, психолог. Личные эфиры «Состояние» от&nbsp;Регины. Участники из&nbsp;России, СНГ, Европы, США и&nbsp;Дубая.</p>
+            <a class="rs-btn rs-btn--w" href="https://reginashtyagina.ru/club">Подробнее о&nbsp;клубе</a>
+          </div>
+          <img class="rs-prog__obj" src="{{IMG:phone.webp}}" width="367" height="615" alt="">
+        </article>
+        <article class="rs-prog rs-prog--g">
+          <div>
+            <div class="rs-prog__pills"><span class="rs-pill rs-pill--k">250&nbsp;000&nbsp;₽</span><span class="rs-pill rs-pill--r">Авторская методика Регины Штягиной</span></div>
+            <h3>«От&nbsp;Анонима до&nbsp;Звезды»: программа масштабирования через личный бренд</h3>
+            <p>16 модулей и&nbsp;личная обратная связь куратора на&nbsp;каждом этапе. Позиционирование через PR, медиа, инфлюенсеров и&nbsp;лидеров мнений. Тысячи выпускников по&nbsp;всему миру. После итогового экзамена&nbsp;— диплом установленного образца.</p>
+            <a class="rs-btn rs-btn--w" href="https://reginashtyagina.ru/zvezda">Подробнее о&nbsp;программе</a>
+          </div>
+          <img class="rs-prog__obj rs-prog__obj--wide" src="{{IMG:mic.webp}}" width="759" height="677" alt="">
+        </article>
+        <article class="rs-prog rs-prog--r">
+          <div>
+            <div class="rs-prog__pills"><span class="rs-pill rs-pill--k">Отбор в&nbsp;группу 2027</span></div>
+            <h3>Годовое сопровождение с&nbsp;Региной Штягиной</h3>
+            <p>Группа из&nbsp;10 предпринимателей из&nbsp;разных ниш и&nbsp;стран. Еженедельные встречи: Регина лично разрабатывает и&nbsp;корректирует стратегию каждого. Личный эксперт работает с&nbsp;каждым участником до&nbsp;результата. Онлайн, очные встречи по&nbsp;запросу. Стоимость&nbsp;— после собеседования.</p>
+            <a class="rs-btn rs-btn--w" href="https://reginashtyagina.ru/legenda">Подать заявку</a>
+          </div>
+          <img class="rs-prog__obj" src="{{IMG:torso.webp}}" width="407" height="634" alt="">
+        </article>
+      </div>
+      <ol class="rs-path" aria-label="Путь в Академии">
+        <li><b>1</b><span>Окружение</span><i>Деловой клуб</i></li><em aria-hidden="true">→</em>
+        <li><b>2</b><span>Система</span><i>«От&nbsp;Анонима до&nbsp;Звезды»</i></li><em aria-hidden="true">→</em>
+        <li><b>3</b><span>Личная стратегия</span><i>Годовое сопровождение</i></li>
+      </ol>
+      <p class="rs-path-note">Начните с&nbsp;любого формата и&nbsp;переходите на&nbsp;следующий уровень. Участники программы «От&nbsp;Анонима до&nbsp;Звезды» получают <b>Деловой клуб</b> на&nbsp;всё время обучения.</p>
+    </div>
+  </section>
+
+  {{MORE}}
 </div>
+<script>
+/* Дротик прилетает в серую карточку при прокрутке (как у Дарьи), меню прилипает после первого экрана */
+(function () {
+  var d = document.getElementById("rs-dart"), s = document.getElementById("rs-sticky");
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function f() {
+    var y = window.pageYOffset || 0;
+    if (d && !still) { var k = Math.min(1, Math.max(0, y / 700)), r = 1 - k; d.style.transform = "translate(" + (r * 347) + "px," + (r * -399) + "px) rotate(" + (-8 * k) + "deg)"; }
+    if (s) s.classList.toggle("on", y > 760);
+  }
+  addEventListener("scroll", f, { passive: true }); f();
+})();
+</script>
