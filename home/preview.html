@@ -1,0 +1,92 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Главная — черновик</title><style>body{margin:0}</style><link rel="stylesheet" href="file:///tmp/claude-0/s/148492147763/scratchpad/tf/fonts.css"></head><body><!-- Главная reginashtyagina.ru — черновик по ТЗ от 13.12.2026. Блоки собираются по шагам. -->
+<style>
+@font-face { font-family: "RS Futura"; font-weight: 400; font-display: swap; src: url(assets/fonts/jost-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "RS Futura"; font-weight: 400; font-display: swap; src: url(assets/fonts/jost-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: "RS Futura"; font-weight: 500; font-display: swap; src: url(assets/fonts/jost-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "RS Futura"; font-weight: 500; font-display: swap; src: url(assets/fonts/jost-cyrillic-500-normal.woff2) format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: "RS Futura"; font-weight: 700; font-display: swap; src: url(assets/fonts/jost-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "RS Futura"; font-weight: 700; font-display: swap; src: url(assets/fonts/jost-cyrillic-700-normal.woff2) format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: "RS Futura"; font-weight: 900; font-display: swap; src: url(assets/fonts/jost-latin-900-normal.woff2) format("woff2"); }
+@font-face { font-family: "RS Futura"; font-weight: 900; font-display: swap; src: url(assets/fonts/jost-cyrillic-900-normal.woff2) format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+2116; }
+.rs { --sky: #7BD0EB; --red: #FA1029; --green: #7EAE7C; --ink: #000; --milk: #F8F7F4; --grey: #A7A7A7;
+  --f: "FuturaPT", "tfutura", "RS Futura", Futura, Arial, sans-serif;
+  font-family: var(--f); color: var(--ink); -webkit-font-smoothing: antialiased; overflow: hidden; }
+.rs *, .rs *::before, .rs *::after { box-sizing: border-box; }
+.rs :where(h1, h2, h3, p, ul) { margin: 0; padding: 0; }
+.rs img { display: block; max-width: 100%; height: auto; }
+.rs a { color: inherit; }
+
+/* Первый экран */
+.rs-hero { position: relative; min-height: 900px; background: linear-gradient(180deg, #6EC6E6 0%, #8FD7EE 55%, #BFE7F4 100%); overflow: hidden; }
+.rs-nav { position: absolute; z-index: 5; top: 22px; right: 40px; display: flex; gap: 4px; padding: 5px; border-radius: 30px; background: rgba(255,255,255,.35); backdrop-filter: blur(6px); }
+.rs-nav a { padding: 9px 22px; border-radius: 24px; font-weight: 500; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: #fff; }
+.rs-nav a:first-child { background: var(--red); }
+.rs-logo { position: absolute; z-index: 1; left: 50%; top: 58px; width: calc(100% - 64px); max-width: 1380px; transform: translateX(-50%); }
+.rs-clouds-a { position: absolute; z-index: 1; left: 22%; top: 330px; width: 760px; opacity: .95; }
+.rs-clouds-b { position: absolute; z-index: 1; left: -6%; bottom: -60px; width: 900px; opacity: .9; }
+.rs-apple { position: absolute; z-index: 2; left: 31%; top: 330px; width: 560px; }
+.rs-me { position: absolute; z-index: 3; right: 3%; bottom: 0; width: 400px; }
+.rs-me img { position: relative; width: 100%; }
+.rs-me::before { content: ""; position: absolute; left: -8%; right: -8%; top: 34%; bottom: 0; border-radius: 48px 48px 0 0; background: var(--green); }
+.rs-intro { position: absolute; z-index: 4; left: 56px; top: 330px; width: 440px; }
+.rs-intro h1 { font-weight: 700; font-size: 50px; line-height: 1.04; color: #fff; text-shadow: 0 2px 24px rgba(30,90,120,.18); }
+.rs-intro h1 span { display: block; }
+.rs-intro p { margin-top: 22px; padding: 18px 22px; border-radius: 18px; background: rgba(255,255,255,.9); color: var(--ink); font-weight: 500; font-size: 19px; line-height: 1.4; max-width: 380px; }
+.rs .rs-btn { margin-top: 26px; display: inline-flex; align-items: center; gap: 14px; padding: 8px 26px 8px 8px; border-radius: 40px; background: var(--red); color: #fff;
+  font-weight: 700; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; box-shadow: 0 12px 28px rgba(250,16,41,.3); }
+.rs-btn i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--red); font-style: normal; font-size: 22px; }
+
+/* Коротко о Регине */
+.rs-about { position: relative; z-index: 6; margin: -40px 32px 0; padding: 56px 64px; border-radius: 32px; background: #fff; box-shadow: 0 20px 60px rgba(40,110,140,.12);
+  display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
+.rs-about h2 { font-weight: 700; font-size: 40px; line-height: 1.05; text-transform: uppercase; }
+.rs-about h2 small { display: block; margin-top: 14px; font-weight: 500; font-size: 15px; letter-spacing: .14em; color: var(--red); }
+.rs-about p { font-weight: 400; font-size: 24px; line-height: 1.5; }
+.rs-about p b { font-weight: 700; color: var(--red); }
+.rs-wrap { background: linear-gradient(180deg, #BFE7F4, #8FD7EE); padding-bottom: 80px; }
+
+@media (max-width: 900px) {
+  .rs-hero { min-height: 0; padding: 76px 16px 0; }
+  .rs-nav { left: 16px; right: 16px; top: 14px; justify-content: space-between; }
+  .rs-nav a { padding: 8px 14px; font-size: 12px; }
+  .rs-logo { position: relative; left: 0; top: 0; width: 100%; transform: none; }
+  .rs-intro { position: relative; left: 0; top: 0; width: auto; margin-top: 22px; }
+  .rs-intro h1 { font-size: 34px; }
+  .rs-intro p { font-size: 16px; max-width: none; }
+  .rs-scene { position: relative; height: 420px; margin: 26px -16px 0; }
+  .rs-apple { left: -4%; top: 150px; width: 250px; z-index: 4; }
+  .rs-clouds-a { left: -40%; top: 230px; width: 480px; }
+  .rs-clouds-b { display: none; }
+  .rs-me { right: 4px; width: 230px; }
+  .rs-about { margin: -24px 12px 0; padding: 32px 22px; grid-template-columns: 1fr; gap: 18px; border-radius: 24px; }
+  .rs-about h2 { font-size: 30px; }
+  .rs-about p { font-size: 18px; }
+  .rs-wrap { padding-bottom: 48px; }
+}
+</style>
+
+<div class="rs">
+  <header class="rs-hero">
+    <nav class="rs-nav" aria-label="Меню"><a href="#products">Услуги</a><a href="#cases">Кейсы</a><a href="#contacts">Контакты</a></nav>
+    <img class="rs-logo" src="assets/logo-white.webp" width="1700" height="365" alt="Регина Штягина (shtyagina)">
+    <div class="rs-intro">
+      <h1><span>Регина Штягина:</span> превратите репутацию в&nbsp;доход</h1>
+      <p>Личный бренд, который выводит вас в&nbsp;лидеры рынка. По&nbsp;авторской методике «От&nbsp;Анонима до&nbsp;Звезды»</p>
+      <a class="rs-btn" href="#products"><i aria-hidden="true">↗</i>Выбрать программу</a>
+    </div>
+    <div class="rs-scene">
+      <img class="rs-clouds-a" src="assets/clouds-a.webp" width="1377" height="768" alt="">
+      <img class="rs-clouds-b" src="assets/clouds-b.webp" width="1377" height="768" alt="">
+      <img class="rs-apple" src="assets/apple.webp" width="1100" height="711" alt="">
+      <div class="rs-me"><img src="assets/regina-hero.webp" width="373" height="640" alt="Регина Штягина, эксперт по PR и личному бренду"></div>
+    </div>
+  </header>
+
+  <div class="rs-wrap">
+    <section class="rs-about" aria-labelledby="rs-about-h">
+      <h2 id="rs-about-h">Коротко о&nbsp;Регине<small>REGINA SHTYAGINA</small></h2>
+      <p>Регина Штягина&nbsp;— эксперт по&nbsp;PR и&nbsp;личному бренду, основатель Академии PR и&nbsp;Личного бренда. <b>15&nbsp;лет</b> в&nbsp;PR, <b>7&nbsp;лет</b> владелица PR-агентства R&amp;R. Автор методики «От&nbsp;Анонима до&nbsp;Звезды». Более <b>25&nbsp;000</b> учеников прошли программы Академии. Среди клиентов: Сбербанк, Heineken, МегаФон и&nbsp;другие.</p>
+    </section>
+  </div>
+</div>
+</body></html>
