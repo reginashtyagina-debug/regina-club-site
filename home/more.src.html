@@ -66,6 +66,13 @@
 .rs-cert form { position: sticky; top: 0; height: 0; text-align: right; }
 .rs-cert button { margin: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #000; color: #fff; font-size: 20px; cursor: pointer; }
 
+/* Подарок */
+.rs-gift { margin-top: 110px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 48px 56px; border-radius: 30px; background: var(--red); color: #fff; }
+.rs-gift .rs-h2 { margin-top: 18px; font-size: 46px; }
+.rs-gift p { margin-top: 14px; font-weight: 500; font-size: 19px; line-height: 1.45; max-width: 620px; }
+.rs-gift__act { display: grid; justify-items: center; gap: 12px; }
+.rs-gift__act small { font-size: 14px; opacity: .9; }
+
 /* 8. Вопросы */
 .rs-faq { margin-top: 40px; display: grid; gap: 12px; }
 .rs-faq details { padding: 0 28px; border-radius: 22px; background: #fff; }
@@ -118,6 +125,10 @@
   .rs-diploma .rs-btn { width: 100%; justify-content: center; }
   .rs-rev__f { height: auto; }
   .rs-rev img { max-height: none; }
+  .rs-gift { margin-top: 70px; grid-template-columns: minmax(0,1fr); padding: 28px 22px; gap: 24px; }
+  .rs-gift .rs-h2 { font-size: 32px; }
+  .rs-gift .rs-btn { width: 100%; justify-content: center; }
+  .rs-gift__act { justify-items: stretch; text-align: center; }
   .rs-faq details { padding: 0 20px; }
   .rs-faq summary { font-size: 17px; min-height: 66px; }
   .rs-media { flex-wrap: wrap; } .rs-media li { flex: 1 1 calc(50% - 10px); height: 54px; font-size: 13px; }
@@ -151,7 +162,7 @@
       <figure class="rs-facts__ph"><img src="{{IMG:stage.webp}}" width="760" height="900" alt="Регина Штягина на сцене бизнес-практикума «Бизнес-Рост 2024»" loading="lazy"><span>«Бизнес-Рост 2024», Башкирский театр оперы и&nbsp;балета</span></figure>
       <div class="rs-facts__grid">
         <div class="rs-fact"><span class="rs-pill rs-pill--r">QOSH</span><p>Автор благотворительного проекта QOSH с&nbsp;журналом ELLE, дизайнером Диной Султановой и&nbsp;фондом «Мархамат». Три коллекции, вся выручка&nbsp;— на&nbsp;благотворительность: более 3&nbsp;млн&nbsp;₽ на&nbsp;лечение детей.</p></div>
-        <div class="rs-fact"><span class="rs-pill rs-pill--r">Эфиры на&nbsp;телеканалах</span><p>Россия 24, БСТ, Business FM, «Маяк», «Комсомольская правда», Sobaka, «Стольник»&nbsp;— комментирует темы личного бренда, PR и&nbsp;предпринимательства.</p></div>
+        <div class="rs-fact"><span class="rs-pill rs-pill--r">Эфиры и&nbsp;публикации</span><p>Россия 24, БСТ, Business FM, «Маяк», «Комсомольская правда», Sobaka, «Стольник»&nbsp;— комментирует темы личного бренда, PR и&nbsp;предпринимательства.</p></div>
         <div class="rs-fact"><span class="rs-pill rs-pill--r">Спикер</span><p>Федеральные и&nbsp;международные конференции: «СберБизнес», ПМЭФ, Ed&nbsp;Global и&nbsp;другие.</p></div>
         <div class="rs-fact"><span class="rs-pill rs-pill--r">«Бизнес-Рост 2024»</span><p>Организатор и&nbsp;главный спикер бизнес-практикума в&nbsp;Башкирском театре оперы и&nbsp;балета: 2&nbsp;дня, 15&nbsp;спикеров из&nbsp;России, СНГ и&nbsp;Европы.</p></div>
         <div class="rs-fact"><span class="rs-pill rs-pill--r">2013&nbsp;— Международные детские игры</span><p>PR-сопровождение VI&nbsp;Зимних Международных детских игр в&nbsp;Уфе под эгидой МОК: 800 детей из&nbsp;59&nbsp;городов и&nbsp;20&nbsp;стран.</p></div>
@@ -185,6 +196,21 @@
 </div>
 <dialog class="rs-cert" data-cert><form method="dialog"><button aria-label="Закрыть">×</button></form><img src="{{IMG:license.webp}}" alt="Выписка из реестра лицензий на образовательную деятельность" loading="lazy"></dialog>
 
+<div class="rs-w">
+  <section class="rs-gift" aria-labelledby="rs-gift-h">
+    <div>
+      <span class="rs-pill rs-pill--k">Бесплатно</span>
+      <h2 class="rs-h2" id="rs-gift-h">10 инструментов продвижения 2027</h2>
+      <p>Подарок от&nbsp;Регины Штягиной: для эксперта, бизнеса и&nbsp;города. С&nbsp;методикой «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;кейсами участников.</p>
+    </div>
+    <div class="rs-gift__act">
+      <!-- [ФОРМА GETCOURSE: имя, почта, согласие на обработку данных → выдача PDF] -->
+      <a class="rs-btn rs-btn--w" href="#rs-gift-form-todo"><i aria-hidden="true" style="background:var(--red);color:#fff">↓</i>Получить подарок</a>
+      <small>Оставьте почту&nbsp;— пришлём PDF сразу</small>
+    </div>
+  </section>
+</div>
+
 <section class="rs-sec" aria-labelledby="rs-faq-h">
   <div class="rs-w">
     <h2 class="rs-h2" id="rs-faq-h">Вопросы и&nbsp;ответы</h2>
@@ -193,8 +219,8 @@
       <details><summary>Чем отличаются клуб, программа и&nbsp;годовое сопровождение?</summary><p>Клуб&nbsp;— окружение и&nbsp;регулярные встречи с&nbsp;экспертами. Программа «От&nbsp;Анонима до&nbsp;Звезды»&nbsp;— пошаговая система построения личного бренда из&nbsp;16 модулей. Годовое сопровождение&nbsp;— личная работа Регины над стратегией вашего бизнеса в&nbsp;течение года.</p></details>
       <details><summary>Что такое методика «От&nbsp;Анонима до&nbsp;Звезды»?</summary><p>Авторская система Регины Штягиной: путь от&nbsp;неизвестного специалиста до&nbsp;эксперта, которого рынок узнаёт первым. Через позиционирование, PR, медиа, инфлюенсеров и&nbsp;лидеров мнений.</p></details>
       <details><summary>Выдаёт ли Академия диплом?</summary><p>Да. По&nbsp;итогам программы «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;экзамена выдаётся диплом установленного образца. У&nbsp;Академии есть образовательная лицензия.</p></details>
-      <details><summary>Можно ли учиться из&nbsp;другой страны?</summary><p>Да. Все форматы онлайн. Среди участников&nbsp;— предприниматели из&nbsp;России, СНГ, Европы, США и&nbsp;Дубая.</p></details>
-      <details><summary>Как попасть в&nbsp;годовое сопровождение?</summary><p>Заполнить анкету на&nbsp;странице сопровождения. После анкеты&nbsp;— собеседование. Регина выбирает участников лично, стоимость обсуждается после собеседования.</p></details>
+      <details><summary>Можно ли учиться из&nbsp;другой страны?</summary><p>Да. Программы проходят онлайн, среди участников&nbsp;— предприниматели из&nbsp;России, СНГ, Европы, США и&nbsp;Дубая.</p></details>
+      <details><summary>Как попасть в&nbsp;годовое сопровождение?</summary><p>Заполнить анкету на&nbsp;странице сопровождения. После анкеты&nbsp;— собеседование. Набор в&nbsp;группу по&nbsp;заявке, стоимость&nbsp;— после собеседования.</p></details>
     </div>
   </div>
 </section>
@@ -216,7 +242,7 @@
     <p class="rs-lead">Ответим на&nbsp;вопросы и&nbsp;поможем выбрать формат</p>
     <div class="rs-contacts">
       <div class="rs-ct">
-        <h3>Куратор Академии&nbsp;— Юлия</h3>
+        <h3>Юлия&nbsp;— ответит на&nbsp;вопросы о&nbsp;программах</h3>
         <p><a href="https://t.me/yulya_solo_pr" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/79160447419" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://max.ru/u/f9LHodD0cOKMJb_S2fQPg_xSzds-I7sOWH6ZJV-sJWBOIfm4oShBdvusUJY" target="_blank" rel="noopener">MAX</a> · <a href="tel:+79160447419">+7&nbsp;916&nbsp;044&nbsp;7419</a></p>
         <div class="rs-ct__btns"><a class="rs-btn rs-btn--r" href="https://t.me/yulya_solo_pr" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a><a class="rs-btn rs-btn--k" href="https://wa.me/79160447419" target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
