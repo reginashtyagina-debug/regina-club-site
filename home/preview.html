@@ -250,17 +250,19 @@
 .rs-revs__btn button { border: 0; cursor: pointer; font-family: var(--f); }
 
 /* 7. Диплом */
-.rs-diploma { margin-top: 110px; display: grid; grid-template-columns: 1fr 360px; align-items: center; gap: 60px; padding: 56px 64px; border-radius: 30px; background: #fff; }
+.rs-diploma { margin-top: 110px; display: grid; grid-template-columns: 1fr 480px; align-items: center; gap: 60px; padding: 56px 64px; border-radius: 30px; background: #fff; }
 .rs-diploma .rs-h2 { color: #000; }
 .rs-diploma .rs-h2 { font-size: 46px; }
 .rs-diploma p { margin-top: 16px; font-weight: 500; font-size: 19px; line-height: 1.45; color: #000; max-width: 560px; }
 .rs-diploma .rs-btn { margin-top: 26px; border: 0; cursor: pointer; font-family: var(--f); }
-.rs-diploma > img { width: 100%; margin: -40px 0; transform: rotate(6deg); filter: drop-shadow(0 30px 40px rgba(0,0,0,.18)); }
-.rs-cert { padding: 0; border: 0; border-radius: 18px; max-width: min(92vw, 560px); }
+.rs-diploma__doc { padding: 0; border: 0; background: none; cursor: zoom-in; }
+.rs-diploma__doc img { width: 100%; border-radius: 10px; transform: rotate(3deg); box-shadow: 0 30px 50px rgba(0,0,0,.18); }
+.rs-diploma p + p { margin-top: 10px; }
+.rs-cert { padding: 0; border: 0; border-radius: 18px; max-width: min(92vw, 760px); max-height: 92vh; }
 .rs-cert::backdrop { background: rgba(0,0,0,.6); }
 .rs-cert img { width: 100%; display: block; }
-.rs-cert form { position: absolute; top: 10px; right: 10px; }
-.rs-cert button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #000; color: #fff; font-size: 20px; cursor: pointer; }
+.rs-cert form { position: sticky; top: 0; height: 0; text-align: right; }
+.rs-cert button { margin: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #000; color: #fff; font-size: 20px; cursor: pointer; }
 
 /* 8. Вопросы */
 .rs-faq { margin-top: 40px; display: grid; gap: 12px; }
@@ -307,7 +309,11 @@
   .rs-revs { grid-template-columns: 1fr; gap: 14px; }
   .rs-diploma { margin-top: 70px; grid-template-columns: 1fr; padding: 28px 22px; }
   .rs-diploma .rs-h2 { font-size: 32px; }
-  .rs-diploma > img { width: 70%; justify-self: center; }
+  .rs-diploma__doc { order: -1; }
+  .rs-diploma { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .rs-diploma > * { min-width: 0; }
+  .rs-diploma .rs-pill { white-space: normal; height: auto; min-height: 30px; padding: 6px 14px; }
+  .rs-diploma .rs-btn { width: 100%; justify-content: center; }
   .rs-rev__f { height: auto; }
   .rs-rev img { max-height: none; }
   .rs-faq details { padding: 0 20px; }
@@ -372,13 +378,16 @@
 <div class="rs-w">
   <section class="rs-diploma" aria-labelledby="rs-dip-h">
     <div>
-      <h2 class="rs-h2" id="rs-dip-h">Диплом по&nbsp;итогам программы</h2>
-      <p>Образовательная лицензия, программы прошли сертификацию. По&nbsp;итогам программы «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;экзамена&nbsp;— диплом установленного образца.</p>
-      <!-- [ЖДЁМ скан лицензии/сертификата: тогда вернём кнопку «Посмотреть сертификат»] -->
+      <span class="rs-pill rs-pill--r">Лицензия на&nbsp;образовательную деятельность</span>
+      <h2 class="rs-h2" id="rs-dip-h" style="margin-top:20px">Диплом установленного образца</h2>
+      <p>Академия работает по&nbsp;образовательной лицензии <span style="white-space:nowrap">№&nbsp;Л035-01198-02/00992040</span> от&nbsp;20.12.2023. Выдана Министерством образования и&nbsp;науки Республики Башкортостан, вид образования&nbsp;— дополнительное профессиональное.</p>
+      <p>По&nbsp;итогам программы «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;экзамена вы&nbsp;получаете диплом, а&nbsp;не&nbsp;сертификат.</p>
+      <button type="button" class="rs-btn rs-btn--r" data-cert-open><i aria-hidden="true">↗</i>Открыть выписку из&nbsp;реестра</button>
     </div>
-    <img src="assets/tray.webp" width="863" height="1316" alt="" loading="lazy">
+    <button type="button" class="rs-diploma__doc" data-cert-open aria-label="Открыть выписку из реестра лицензий"><img src="assets/license-top.webp" width="685" height="475" alt="Выписка из реестра лицензий Министерства образования и науки Республики Башкортостан: лицензия № Л035-01198-02/00992040 от 20.12.2023, дополнительное профессиональное образование" loading="lazy"></button>
   </section>
 </div>
+<dialog class="rs-cert" data-cert><form method="dialog"><button aria-label="Закрыть">×</button></form><img src="assets/license.webp" alt="Выписка из реестра лицензий на образовательную деятельность" loading="lazy"></dialog>
 
 <section class="rs-sec" aria-labelledby="rs-faq-h">
   <div class="rs-w">
@@ -440,8 +449,8 @@
   }
   var rv = document.querySelector("[data-revs]"), rb = document.querySelector("[data-revs-btn]");
   if (rv && rb) rb.addEventListener("click", function () { var o = rv.classList.toggle("open"); rb.textContent = o ? "Свернуть" : "Ещё отзывы"; });
-  var cd = document.querySelector("[data-cert]"), co = document.querySelector("[data-cert-open]");
-  if (cd && co && cd.showModal) co.addEventListener("click", function () { cd.showModal(); });
+  var cd = document.querySelector("[data-cert]");
+  if (cd && cd.showModal) document.querySelectorAll("[data-cert-open]").forEach(function (b) { b.addEventListener("click", function () { cd.showModal(); }); });
 })();
 </script>
 
