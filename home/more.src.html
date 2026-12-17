@@ -53,7 +53,15 @@
 .rs-rev { display: flex; flex-direction: column; padding: 12px 12px 14px; border-radius: 22px; background: #fff; }
 .rs-rev__f { height: 260px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .rs-rev img { max-width: 100%; max-height: 260px; object-fit: contain; border-radius: 10px; }
-.rs-rev figcaption { margin-top: auto; padding: 12px 6px 0; font-size: 13px; color: #666; }
+.rs-rev figcaption { margin-top: auto; padding: 14px 6px 2px; display: grid; gap: 4px; font-size: 13px; color: #777; }
+.rs-rev figcaption b { font-size: 15px; color: #000; }
+.rs-rev__prog { justify-self: start; padding: 3px 10px; border-radius: 12px; background: var(--red); color: #fff; font-weight: 600; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+.rs-rev__f { width: 100%; border: 0; padding: 0; background: none; cursor: zoom-in; }
+.rs-zoom { padding: 0; border: 0; border-radius: 16px; max-width: min(92vw, 720px); max-height: 92vh; }
+.rs-zoom::backdrop { background: rgba(0,0,0,.65); }
+.rs-zoom img { display: block; width: 100%; }
+.rs-zoom form { position: sticky; top: 0; height: 0; text-align: right; }
+.rs-zoom form button { margin: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #000; color: #fff; font-size: 20px; cursor: pointer; }
 .rs-revs--more { margin-top: 20px; }
 .rs-revs-wrap:not(.open) .rs-revs--more { display: none; }
 .rs-revs__btn { margin-top: 28px; text-align: center; }
@@ -201,7 +209,7 @@
 <section class="rs-sec" aria-labelledby="rs-revs-h">
   <div class="rs-w rs-revs-wrap" data-revs>
     <h2 class="rs-h2" id="rs-revs-h">Что говорят участники Академии</h2>
-    <p class="rs-lead">Скриншоты из&nbsp;социальных сетей и&nbsp;закрытых чатов</p>
+    <p class="rs-lead">Скриншоты из&nbsp;соцсетей и&nbsp;закрытых чатов. Нажмите на&nbsp;отзыв, чтобы увеличить</p>
     {{REVIEWS}}
     <div class="rs-revs__btn"><button type="button" class="rs-btn rs-btn--r" data-revs-btn>Ещё отзывы</button></div>
   </div>
@@ -219,6 +227,7 @@
     <button type="button" class="rs-diploma__doc" data-cert-open aria-label="Открыть выписку из реестра лицензий"><img src="{{IMG:license-top.webp}}" width="685" height="475" alt="Выписка из реестра лицензий Министерства образования и науки Республики Башкортостан: лицензия № Л035-01198-02/00992040 от 20.12.2023, дополнительное профессиональное образование" loading="lazy"></button>
   </section>
 </div>
+<dialog class="rs-zoom" data-zoom-dlg><form method="dialog"><button aria-label="Закрыть">×</button></form><img alt="Отзыв участника Академии"></dialog>
 <dialog class="rs-cert" data-cert><form method="dialog"><button aria-label="Закрыть">×</button></form><img src="{{IMG:license.webp}}" alt="Выписка из реестра лицензий на образовательную деятельность" loading="lazy"></dialog>
 
 
@@ -274,6 +283,8 @@
     document.querySelectorAll("[data-cases]").forEach(function (b) { b.addEventListener("click", function () { var w = cards[0].getBoundingClientRect().width + 24; tr.scrollBy({ left: w * +b.dataset.cases, behavior: "smooth" }); }); });
     tr.addEventListener("scroll", upd, { passive: true }); upd();
   }
+  var zd = document.querySelector("[data-zoom-dlg]");
+  if (zd && zd.showModal) document.querySelectorAll("[data-zoom]").forEach(function (b) { b.addEventListener("click", function () { zd.querySelector("img").src = b.querySelector("img").src; zd.showModal(); }); });
   var rv = document.querySelector("[data-revs]"), rb = document.querySelector("[data-revs-btn]");
   if (rv && rb) rb.addEventListener("click", function () { var o = rv.classList.toggle("open"); rb.textContent = o ? "Свернуть" : "Ещё отзывы"; });
   var cd = document.querySelector("[data-cert]");

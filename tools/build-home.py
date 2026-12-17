@@ -72,11 +72,25 @@ for c in CASES:
       '<div class="rs-case__tags">%s</div>'
       '<div class="rs-case__box"><div class="rs-case__num">%s</div><div class="rs-case__lbl">%s</div><p class="rs-case__q">%s</p>%s<ul class="rs-case__res">%s</ul>%s%s</div></article>\n'
       % (c["slug"], re.sub(r"&nbsp;"," ",c["name"]), c["name"], c["sub"], tags, c["num"], c["lbl"], c["q"], was, li(c["res"]), det, '<p class="rs-case__acc">%s</p>' % c["acc"] if c["acc"] else ""))
-REVS = [("ig-olgaramazanova","Комментарий в социальных сетях"),("ig-disneymama","Комментарий в социальных сетях"),("tg-malika-result","Личное сообщение"),
-        ("tg-asfandiyarova","Личное сообщение"),("tg-mozhaeva","Из закрытого чата клуба"),("ig-aigulmalika","Комментарий в социальных сетях"),
-        ("ig-kateryabinina","Комментарий в социальных сетях"),("tg-yurikova","Из закрытого чата"),("tg-markova-sostoyanie","Из закрытого чата клуба"),
-        ("tg-poruleva","Личное сообщение"),("tg-shamigulova","Личное сообщение"),("tg-barkina-puzzle","Из закрытого чата клуба")]
-def fig(r): return '<figure class="rs-rev"><div class="rs-rev__f"><img src="{{IMG:reviews/%s.webp}}" alt="Отзыв участника Академии" loading="lazy"></div><figcaption>%s</figcaption></figure>' % r
+G, C, Z = "Годовое сопровождение", "Деловой клуб", "«От&nbsp;Анонима до&nbsp;Звезды»"
+REVS = [  # (файл, кто, программа, где)
+  ("ig-disneymama", "Диляра Хафизова", G, "комментарий в&nbsp;соцсетях"),
+  ("tg-malika-result", "Айгуль Малика", G, "личное сообщение"),
+  ("ig-kateryabinina", "@kateryabinina", G, "комментарий в&nbsp;соцсетях"),
+  ("ig-olgaramazanova", "Ольга Рамазанова", C, "комментарий в&nbsp;соцсетях"),
+  ("ig-aigulmalika", "Айгуль Малика", G, "комментарий в&nbsp;соцсетях"),
+  ("tg-mozhaeva", "Светлана Можаева", C, "закрытый чат клуба"),
+  ("tg-markova-sostoyanie", "Лариса Маркова", C, "закрытый чат клуба"),
+  ("tg-shamigulova", "Нелли Шамигулова", C, "закрытый чат клуба"),
+  ("tg-barkina-puzzle", "Ольга Баркина", C, "закрытый чат клуба"),
+  ("tg-asfandiyarova", "Лилия Асфандиярова", C, "закрытый чат клуба"),
+  ("tg-poruleva", "Жанна Порублёва", C, "закрытый чат клуба"),
+  ("tg-yurikova", "Анна Юрикова", C, "закрытый чат клуба"),
+]
+def fig(r):
+    f, who, prog, where = r
+    return ('<figure class="rs-rev"><button type="button" class="rs-rev__f" data-zoom aria-label="Увеличить отзыв: %s"><img src="{{IMG:reviews/%s.webp}}" alt="Отзыв: %s, %s" loading="lazy"></button>'
+            '<figcaption><b>%s</b><span class="rs-rev__prog">%s</span><span>%s</span></figcaption></figure>') % (who, f, who, re.sub("&nbsp;"," ",prog), who, prog, where)
 revs_html = '<div class="rs-revs">%s</div><div class="rs-revs rs-revs--more">%s</div>' % ("".join(fig(r) for r in REVS[:6]), "".join(fig(r) for r in REVS[6:]))
 LOGOS = [("sber","Сбербанк"),("heineken","Heineken"),("megafon","МегаФон"),("gazprom","Газпром"),("bashneft","Башнефть"),("swarovski","Swarovski"),
          ("porsche","Porsche"),("disney","Disney"),("icg","ICG"),("domo","Domo Dizains"),("qosh","QOSH"),("marhamat","Мархамат")]
