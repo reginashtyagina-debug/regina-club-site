@@ -78,9 +78,9 @@ REVS = [  # (файл, кто, программа, где)
   ("ig-disneymama", "Диляра Хафизова", G, "комментарий в&nbsp;соцсетях"),
   ("tg-malika-result", "Айгуль Малика", G, "личное сообщение"),
   ("ig-kateryabinina", "@kateryabinina", G, "комментарий в&nbsp;соцсетях"),
-  ("ig-olgaramazanova", "Ольга Рамазанова", C, "комментарий в&nbsp;соцсетях"),
+  ("ig-olgaramazanova", "Ольга Рамазанова", [Z, C], "комментарий в&nbsp;соцсетях"),
   ("ig-aigulmalika", "Айгуль Малика", G, "комментарий в&nbsp;соцсетях"),
-  ("tg-mozhaeva", "Светлана Можаева", C, "закрытый чат клуба"),
+  ("tg-mozhaeva", "Светлана Можаева", [Z, C], "закрытый чат клуба"),
   ("tg-markova-sostoyanie", "Лариса Маркова", C, "закрытый чат клуба"),
   ("tg-shamigulova", "Нелли Шамигулова", C, "закрытый чат клуба"),
   ("tg-barkina-puzzle", "Ольга Баркина", C, "закрытый чат клуба"),
@@ -90,7 +90,7 @@ REVS = [  # (файл, кто, программа, где)
 ]
 def fig(r):
     f, who, prog, where = r
-    progs = [Z, G] if prog == G else [prog]
+    progs = prog if isinstance(prog, list) else ([Z, G] if prog == G else [prog])
     return ('<figure class="rs-rev"><button type="button" class="rs-rev__f" data-zoom aria-label="Увеличить отзыв: %s"><img src="{{IMG:reviews/%s.webp}}" alt="Отзыв: %s, %s" loading="lazy"></button>'
             '<figcaption><b>%s</b><span class="rs-rev__progs">%s</span><span>%s</span></figcaption></figure>') % (who, f, who, re.sub("&nbsp;"," ",", ".join(progs)), who, "".join('<span class="rs-rev__prog">%s</span>' % x for x in progs), where)
 revs_html = '<div class="rs-revs">%s</div><div class="rs-revs rs-revs--more">%s</div>' % ("".join(fig(r) for r in REVS[:6]), "".join(fig(r) for r in REVS[6:]))
