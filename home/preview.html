@@ -39,7 +39,7 @@
 .rs-clouds-a { position: absolute; z-index: 1; left: 50%; top: 410px; width: 1100px; transform: translateX(-38%); }
 .rs-clouds-b { position: absolute; z-index: 1; left: -8%; bottom: -120px; width: 760px; opacity: .9; }
 .rs-apple { position: absolute; z-index: 3; left: 50%; bottom: -60px; width: 860px; transform: translateX(-60%); }
-.rs-cta { position: absolute; z-index: 4; left: 40px; top: 360px; }
+.rs-cta { position: absolute; z-index: 4; left: 40px; top: 360px; display: flex; flex-wrap: wrap; gap: 12px; }
 .rs-plate { position: absolute; z-index: 4; right: 40px; top: 500px; width: 420px; min-height: 150px; padding: 24px 150px 24px 26px; border-radius: 26px; background: var(--green); color: #fff; }
 .rs-plate h1 { font-weight: 700; font-size: 24px; line-height: 1.1; text-transform: uppercase; }
 .rs-plate p { margin-top: 10px; font-weight: 500; font-size: 15px; line-height: 1.35; }
@@ -102,7 +102,7 @@
   .rs-nav { left: 16px; right: 16px; top: 14px; justify-content: space-between; }
   .rs-nav a { padding: 9px 14px; font-size: 12px; }
   .rs-logo { position: relative; left: 0; top: 0; width: 100%; transform: none; }
-  .rs-cta { position: relative; left: 0; top: 0; margin-top: 22px; }
+  .rs-cta { position: relative; left: 0; top: 0; margin-top: 22px; flex-direction: column; align-items: flex-start; }
   .rs-plate { position: relative; right: 0; top: 0; width: auto; margin-top: 22px; padding: 20px 130px 20px 20px; }
   .rs-plate h1 { font-size: 22px; }
   .rs-plate img { width: 120px; }
@@ -137,7 +137,7 @@
   <header class="rs-hero">
     <nav class="rs-nav" aria-label="Меню"><a href="#rs-programs">Услуги</a><a href="#rs-cases">Кейсы</a><a href="#rs-contacts">Контакты</a></nav>
     <img class="rs-logo" src="assets/logo-white.webp" width="1686" height="362" alt="Регина Штягина (shtyagina)">
-    <a class="rs-btn rs-btn--r rs-cta" href="#rs-programs"><i aria-hidden="true">↗</i>Выбрать программу</a>
+    <div class="rs-cta"><a class="rs-btn rs-btn--r" href="#rs-programs"><i aria-hidden="true">↗</i>Выбрать программу</a><a class="rs-btn rs-btn--w" style="min-width:0" href="#rs-gift"><i aria-hidden="true" style="background:var(--red);color:#fff">↓</i>Тренды 2027–2028 в&nbsp;подарок</a></div>
     <div class="rs-plate">
       <h1>Превратите репутацию в&nbsp;доход</h1>
       <p>Личный бренд, который выводит вас в&nbsp;лидеры рынка. По&nbsp;авторской методике «От&nbsp;Анонима до&nbsp;Звезды»</p>
@@ -407,11 +407,11 @@
 <dialog class="rs-cert" data-cert><form method="dialog"><button aria-label="Закрыть">×</button></form><img src="assets/license.webp" alt="Выписка из реестра лицензий на образовательную деятельность" loading="lazy"></dialog>
 
 <div class="rs-w">
-  <section class="rs-gift" aria-labelledby="rs-gift-h">
+  <section class="rs-gift" id="rs-gift" aria-labelledby="rs-gift-h">
     <div>
-      <span class="rs-pill rs-pill--k">Без оплаты</span>
-      <h2 class="rs-h2" id="rs-gift-h">Карта продвижения 2027–2028</h2>
-      <p>58 инструментов и&nbsp;19 тенденций в&nbsp;одном документе. Найдите свою стадию по&nbsp;методике «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;узнайте, с&nbsp;чего начать. С&nbsp;кейсами участников Академии.</p>
+      <span class="rs-pill rs-pill--k">В&nbsp;подарок</span>
+      <h2 class="rs-h2" id="rs-gift-h">Карта продвижения <span style="white-space:nowrap">2027–2028</span></h2>
+      <p>Тренды продвижения на&nbsp;ближайшие два года: 19 тенденций и&nbsp;58 инструментов в&nbsp;одном документе. Найдите свою стадию по&nbsp;методике «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;узнайте, с&nbsp;чего начать. С&nbsp;кейсами участников Академии.</p>
     </div>
     <div class="rs-gift__act">
       <!-- [ФОРМА GETCOURSE: имя, почта, согласие на обработку данных → письмо с картой] -->
