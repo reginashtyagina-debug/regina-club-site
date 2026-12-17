@@ -68,6 +68,9 @@
 .rs-prog h3 { margin-top: 22px; font-weight: 700; font-size: 34px; line-height: 1.05; text-transform: uppercase; max-width: 680px; }
 .rs-prog p { margin-top: 14px; font-weight: 500; font-size: 18px; line-height: 1.45; max-width: 660px; }
 .rs-prog .rs-btn { margin-top: 28px; }
+.rs-prog p.rs-prog__for { margin-top: 14px; padding: 10px 16px; border-radius: 14px; background: rgba(255,255,255,.16); font-size: 16px; }
+.rs-prog p.rs-prog__res { margin-top: 12px; font-weight: 600; }
+.rs-prog p b { font-weight: 700; }
 .rs-prog__obj { position: relative; justify-self: center; width: 300px; animation: rs-sway 6s ease-in-out infinite; }
 .rs-prog__obj--wide { width: 340px; }
 @keyframes rs-sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
@@ -89,6 +92,9 @@
 .rs-sticky { position: fixed; z-index: 99; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 40px;
   background: rgba(143,208,227,.85); backdrop-filter: blur(10px); transform: translateY(-110%); transition: transform .3s; }
 .rs-sticky.on { transform: none; }
+.rs-sticky__cta { display: flex; gap: 10px; }
+.rs .rs-sticky__gift { min-width: 0; }
+@media (max-width: 900px) { .rs-sticky__gift { display: none !important; } }
 .rs-sticky nav { display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: rgba(255,255,255,.45); }
 .rs-sticky nav a { padding: 9px 20px; border-radius: 24px; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
 .rs-sticky nav a:first-child { background: var(--red); }
@@ -133,7 +139,7 @@
 </style>
 
 <div class="rs">
-  <div class="rs-sticky" id="rs-sticky"><nav aria-label="Меню"><a href="#rs-programs">Услуги</a><a href="#rs-cases">Кейсы</a><a href="#rs-contacts">Контакты</a></nav><a class="rs-btn rs-btn--r" href="#rs-programs">Выбрать программу</a></div>
+  <div class="rs-sticky" id="rs-sticky"><nav aria-label="Меню"><a href="#rs-programs">Услуги</a><a href="#rs-cases">Кейсы</a><a href="#rs-contacts">Контакты</a></nav><span class="rs-sticky__cta"><a class="rs-btn rs-btn--w rs-sticky__gift" href="#rs-gift">Тренды в&nbsp;подарок</a><a class="rs-btn rs-btn--r" href="#rs-programs">Выбрать программу</a></span></div>
   <header class="rs-hero">
     <nav class="rs-nav" aria-label="Меню"><a href="#rs-programs">Услуги</a><a href="#rs-cases">Кейсы</a><a href="#rs-contacts">Контакты</a></nav>
     <img class="rs-logo" src="assets/logo-white.webp" width="1686" height="362" alt="Регина Штягина (shtyagina)">
@@ -160,6 +166,17 @@
     </div>
   </section>
 
+<section class="rs-sec rs-sec--trust" aria-labelledby="rs-trust-h">
+  <div class="rs-w">
+    <h2 class="rs-h2" id="rs-trust-h">Нам доверяют</h2>
+    <ul class="rs-logos">
+      <li><img src="assets/logos/sber.webp" alt="Сбербанк" loading="lazy"></li><li><img src="assets/logos/heineken.webp" alt="Heineken" loading="lazy"></li><li><img src="assets/logos/megafon.webp" alt="МегаФон" loading="lazy"></li><li><img src="assets/logos/gazprom.webp" alt="Газпром" loading="lazy"></li><li><img src="assets/logos/bashneft.webp" alt="Башнефть" loading="lazy"></li><li><img src="assets/logos/swarovski.svg" alt="Swarovski" loading="lazy"></li><li><img src="assets/logos/porsche.webp" alt="Porsche" loading="lazy"></li><li><img src="assets/logos/disney.webp" alt="Disney" loading="lazy"></li><li><img src="assets/logos/icg.webp" alt="ICG" loading="lazy"></li><li><img src="assets/logos/domo.webp" alt="Domo Dizains" loading="lazy"></li><li><img src="assets/logos/qosh.webp" alt="QOSH" loading="lazy"></li><li><img src="assets/logos/marhamat.webp" alt="Мархамат" loading="lazy"></li>
+    </ul>
+    <h3 class="rs-lead" style="margin-top:44px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">В&nbsp;эфирах и&nbsp;публикациях</h3>
+    <ul class="rs-media"><li>Россия 24</li><li>БСТ</li><li>Business FM</li><li>«Маяк»</li><li>«Комсомольская правда»</li><li>Sobaka</li><li>«Стольник»</li><li>ELLE</li></ul>
+  </div>
+</section>
+
   <section class="rs-sec" id="rs-programs" aria-labelledby="rs-programs-h">
     <div class="rs-w">
       <h2 class="rs-h2" id="rs-programs-h">Программы Академии</h2>
@@ -168,7 +185,9 @@
           <div>
             <div class="rs-prog__pills"><span class="rs-pill rs-pill--k">Тест-драйв 5&nbsp;490&nbsp;₽</span></div>
             <h3>Деловой клуб Регины Штягиной</h3>
-            <p>Сообщество предпринимателей, экспертов и&nbsp;медийных лидеров со&nbsp;всего мира. 3–4 встречи с&nbsp;экспертами в&nbsp;месяц: юрист, ИИ-стратег, визуальный маркетолог, психолог. Личные эфиры «Состояние» от&nbsp;Регины. Участники из&nbsp;России, СНГ, Европы, США и&nbsp;Дубая.</p>
+            <p class="rs-prog__for"><b>Для кого:</b> предпринимателям и&nbsp;экспертам, которым нужно сильное окружение и&nbsp;регулярный рост.</p>
+            <p>Сообщество предпринимателей, экспертов и&nbsp;медийных лидеров со&nbsp;всего мира. Четыре встречи с&nbsp;экспертами в&nbsp;месяц: право, искусственный интеллект, визуальный маркетинг, психология. Личные эфиры «Состояние» от&nbsp;Регины. Участники из&nbsp;России, СНГ, Европы, США и&nbsp;Дубая.</p>
+            <p class="rs-prog__res"><b>Результат:</b> окружение, партнёры и&nbsp;клиенты внутри клуба.</p>
             <a class="rs-btn rs-btn--w" href="https://reginashtyagina.ru/club">Подробнее о&nbsp;клубе</a>
           </div>
           <img class="rs-prog__obj" src="assets/phone.webp" width="367" height="615" alt="">
@@ -177,16 +196,20 @@
           <div>
             <div class="rs-prog__pills"><span class="rs-pill rs-pill--k">250&nbsp;000&nbsp;₽</span><span class="rs-pill rs-pill--r">Авторская методика Регины Штягиной</span></div>
             <h3>«От&nbsp;Анонима до&nbsp;Звезды»: программа масштабирования через личный бренд</h3>
-            <p>16 модулей и&nbsp;личная обратная связь куратора на&nbsp;каждом этапе. Позиционирование через PR, медиа, инфлюенсеров и&nbsp;лидеров мнений. Тысячи выпускников по&nbsp;всему миру. После итогового экзамена&nbsp;— диплом установленного образца.</p>
+            <p class="rs-prog__for"><b>Для кого:</b> экспертам и&nbsp;предпринимателям, которых знают в&nbsp;своём кругу, а&nbsp;пора выходить шире.</p>
+            <p>16 модулей за&nbsp;2,5 месяца и&nbsp;личная обратная связь куратора на&nbsp;каждом этапе. Позиционирование через PR, медиа, инфлюенсеров и&nbsp;лидеров мнений. Тысячи выпускников по&nbsp;всему миру. После итогового экзамена&nbsp;— диплом установленного образца.</p>
+            <p class="rs-prog__res"><b>Результат:</b> личный бренд по&nbsp;системе&nbsp;— вас узнают, выбирают и&nbsp;рекомендуют.</p>
             <a class="rs-btn rs-btn--w" href="https://reginashtyagina.ru/zvezda">Подробнее о&nbsp;программе</a>
           </div>
           <img class="rs-prog__obj rs-prog__obj--wide" src="assets/mic.webp" width="759" height="677" alt="">
         </article>
         <article class="rs-prog rs-prog--r">
           <div>
-            <div class="rs-prog__pills"><span class="rs-pill rs-pill--k">Отбор в&nbsp;группу 2027</span></div>
+            <div class="rs-prog__pills"><span class="rs-pill rs-pill--k">Группа до&nbsp;10 человек</span><span class="rs-pill rs-pill--w">Идёт отбор</span></div>
             <h3>Годовое сопровождение с&nbsp;Региной Штягиной</h3>
+            <p class="rs-prog__for"><b>Для кого:</b> предпринимателям, которым нужна личная стратегия и&nbsp;сопровождение Регины весь год.</p>
             <p>Группа из&nbsp;10 предпринимателей из&nbsp;разных ниш и&nbsp;стран. Еженедельные встречи: Регина лично разрабатывает и&nbsp;корректирует стратегию каждого. Личный эксперт работает с&nbsp;каждым участником до&nbsp;результата. Онлайн, очные встречи по&nbsp;запросу. Стоимость&nbsp;— после собеседования.</p>
+            <p class="rs-prog__res"><b>Результат:</b> стратегия, которую Регина ведёт вместе с&nbsp;вами до&nbsp;результата.</p>
             <a class="rs-btn rs-btn--w" href="https://reginashtyagina.ru/legenda">Подать заявку</a>
           </div>
           <img class="rs-prog__obj" src="assets/torso.webp" width="407" height="634" alt="">
@@ -365,6 +388,21 @@
   </div>
 </section>
 
+<div class="rs-w">
+  <section class="rs-gift" id="rs-gift" aria-labelledby="rs-gift-h">
+    <div>
+      <span class="rs-pill rs-pill--k">В&nbsp;подарок</span>
+      <h2 class="rs-h2" id="rs-gift-h">Карта продвижения <span style="white-space:nowrap">2027–2028</span></h2>
+      <p>Тренды продвижения на&nbsp;ближайшие два года: 19 тенденций и&nbsp;58 инструментов в&nbsp;одном документе. Найдите свою стадию по&nbsp;методике «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;узнайте, с&nbsp;чего начать. С&nbsp;кейсами участников Академии.</p>
+    </div>
+    <div class="rs-gift__act">
+      <!-- [ФОРМА GETCOURSE: имя, почта, согласие на обработку данных → письмо с картой] -->
+      <a class="rs-btn rs-btn--w" href="#rs-gift-form-todo"><i aria-hidden="true" style="background:var(--red);color:#fff">↓</i>Скачать карту</a>
+      <small>Оставьте почту&nbsp;— карта придёт в&nbsp;письме</small>
+    </div>
+  </section>
+</div>
+
 <section class="rs-sec" aria-labelledby="rs-facts-h">
   <div class="rs-w">
     <h2 class="rs-h2" id="rs-facts-h">Факты о&nbsp;Регине</h2>
@@ -406,20 +444,6 @@
 </div>
 <dialog class="rs-cert" data-cert><form method="dialog"><button aria-label="Закрыть">×</button></form><img src="assets/license.webp" alt="Выписка из реестра лицензий на образовательную деятельность" loading="lazy"></dialog>
 
-<div class="rs-w">
-  <section class="rs-gift" id="rs-gift" aria-labelledby="rs-gift-h">
-    <div>
-      <span class="rs-pill rs-pill--k">В&nbsp;подарок</span>
-      <h2 class="rs-h2" id="rs-gift-h">Карта продвижения <span style="white-space:nowrap">2027–2028</span></h2>
-      <p>Тренды продвижения на&nbsp;ближайшие два года: 19 тенденций и&nbsp;58 инструментов в&nbsp;одном документе. Найдите свою стадию по&nbsp;методике «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;узнайте, с&nbsp;чего начать. С&nbsp;кейсами участников Академии.</p>
-    </div>
-    <div class="rs-gift__act">
-      <!-- [ФОРМА GETCOURSE: имя, почта, согласие на обработку данных → письмо с картой] -->
-      <a class="rs-btn rs-btn--w" href="#rs-gift-form-todo"><i aria-hidden="true" style="background:var(--red);color:#fff">↓</i>Скачать карту</a>
-      <small>Оставьте почту&nbsp;— карта придёт в&nbsp;письме</small>
-    </div>
-  </section>
-</div>
 
 <section class="rs-sec" aria-labelledby="rs-faq-h">
   <div class="rs-w">
@@ -429,22 +453,14 @@
       <details><summary>Чем отличаются клуб, программа и&nbsp;годовое сопровождение?</summary><p>Клуб&nbsp;— окружение и&nbsp;регулярные встречи с&nbsp;экспертами. Программа «От&nbsp;Анонима до&nbsp;Звезды»&nbsp;— пошаговая система построения личного бренда из&nbsp;16 модулей. Годовое сопровождение&nbsp;— личная работа Регины над стратегией вашего бизнеса в&nbsp;течение года.</p></details>
       <details><summary>Что такое методика «От&nbsp;Анонима до&nbsp;Звезды»?</summary><p>Авторская система Регины Штягиной: путь от&nbsp;неизвестного специалиста до&nbsp;эксперта, которого рынок узнаёт первым. Через позиционирование, PR, медиа, инфлюенсеров и&nbsp;лидеров мнений.</p></details>
       <details><summary>Выдаёт ли Академия диплом?</summary><p>Да. По&nbsp;итогам программы «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;экзамена выдаётся диплом установленного образца. У&nbsp;Академии есть образовательная лицензия.</p></details>
+      <details><summary>Сколько времени нужно в&nbsp;неделю?</summary><p>Минимум&nbsp;— 30 минут в&nbsp;день. Дальше всё зависит от&nbsp;результата, которого вы&nbsp;хотите достичь.</p></details>
+      <details><summary>Можно ли оплатить из-за рубежа?</summary><p>Да, оплатить участие можно из-за рубежа.</p></details>
       <details><summary>Можно ли учиться из&nbsp;другой страны?</summary><p>Да. Программы проходят онлайн, среди участников&nbsp;— предприниматели из&nbsp;России, СНГ, Европы, США и&nbsp;Дубая.</p></details>
       <details><summary>Как попасть в&nbsp;годовое сопровождение?</summary><p>Заполнить анкету на&nbsp;странице сопровождения. После анкеты&nbsp;— собеседование. Набор в&nbsp;группу по&nbsp;заявке, стоимость&nbsp;— после собеседования.</p></details>
     </div>
   </div>
 </section>
 
-<section class="rs-sec" aria-labelledby="rs-trust-h">
-  <div class="rs-w">
-    <h2 class="rs-h2" id="rs-trust-h">Нам доверяют</h2>
-    <ul class="rs-logos">
-      <li><img src="assets/logos/sber.webp" alt="Сбербанк" loading="lazy"></li><li><img src="assets/logos/heineken.webp" alt="Heineken" loading="lazy"></li><li><img src="assets/logos/megafon.webp" alt="МегаФон" loading="lazy"></li><li><img src="assets/logos/gazprom.webp" alt="Газпром" loading="lazy"></li><li><img src="assets/logos/bashneft.webp" alt="Башнефть" loading="lazy"></li><li><img src="assets/logos/swarovski.svg" alt="Swarovski" loading="lazy"></li><li><img src="assets/logos/porsche.webp" alt="Porsche" loading="lazy"></li><li><img src="assets/logos/disney.webp" alt="Disney" loading="lazy"></li><li><img src="assets/logos/icg.webp" alt="ICG" loading="lazy"></li><li><img src="assets/logos/domo.webp" alt="Domo Dizains" loading="lazy"></li><li><img src="assets/logos/qosh.webp" alt="QOSH" loading="lazy"></li><li><img src="assets/logos/marhamat.webp" alt="Мархамат" loading="lazy"></li>
-    </ul>
-    <h3 class="rs-lead" style="margin-top:44px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">В&nbsp;эфирах и&nbsp;публикациях</h3>
-    <ul class="rs-media"><li>Россия 24</li><li>БСТ</li><li>Business FM</li><li>«Маяк»</li><li>«Комсомольская правда»</li><li>Sobaka</li><li>«Стольник»</li><li>ELLE</li></ul>
-  </div>
-</section>
 
 <section class="rs-end" id="rs-contacts" aria-labelledby="rs-ct-h">
   <div class="rs-w">

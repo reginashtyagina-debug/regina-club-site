@@ -61,6 +61,7 @@ logos_html = "".join('<li><img src="{{IMG:logos/%s.%s}}" alt="%s" loading="lazy"
 more = (H / "more.src.html").read_text(encoding="utf-8")
 more = more.replace("{{CASES}}", cases_html).replace("{{REVIEWS}}", revs_html).replace("{{LOGOS}}", logos_html).replace("{{FORM_LINK}}", "#rs-form-todo")
 out = out.replace("{{MORE}}", more)
+out = out.replace("{{LOGOS}}", logos_html)
 out = re.sub(r"\{\{IMG:([^}]+)\}\}", r"assets/\1", out)
 assert "{{" not in out
 (H / "preview.html").write_text('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
