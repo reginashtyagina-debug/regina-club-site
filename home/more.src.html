@@ -117,6 +117,12 @@
 .rs-end { position: relative; margin-top: 110px; padding: 90px 0 40px; background: url({{IMG:meadow.webp}}) center bottom / cover no-repeat; }
 .rs-end::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--sky) 0%, rgba(143,208,227,.2) 45%, rgba(0,0,0,0) 100%); }
 .rs-end > * { position: relative; }
+.rs-consultform { margin-top: 36px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; }
+.rs-consultform h3 { margin-top: 16px; font-size: 28px; line-height: 1.1; }
+.rs-gcform { min-height: 120px; }
+.rs-gcform iframe { width: 100% !important; }
+.rs-gcform__ph { display: grid; place-items: center; min-height: 260px; padding: 20px; border: 2px dashed #ddd; border-radius: 18px; color: #888; text-align: center; font-size: 15px; }
+.rs-gcform:has(iframe) .rs-gcform__ph { display: none; }
 .rs-contacts { margin-top: 36px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
 .rs-ct { padding: 32px; border-radius: 26px; background: #fff; }
 .rs-ct h3 { font-weight: 700; font-size: 24px; text-transform: uppercase; }
@@ -165,6 +171,8 @@
   .rs-logos img { max-width: 120px; max-height: 36px; }
   .rs-end { margin-top: 70px; padding-top: 60px; }
   .rs-contacts { grid-template-columns: 1fr; }
+  .rs-consultform { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .rs-consultform h3 { font-size: 22px; }
   .rs-ct { padding: 24px 20px; }
   .rs-foot { margin-top: 90px; }
 }
@@ -261,6 +269,10 @@
   <div class="rs-w">
     <h2 class="rs-h2" id="rs-ct-h">Контакты</h2>
     <p class="rs-lead">Ответим на&nbsp;вопросы и&nbsp;поможем выбрать формат</p>
+    <div class="rs-ct rs-consultform" id="rs-consult">
+      <div class="rs-consultform__txt"><span class="rs-pill rs-pill--r">Консультация 5&nbsp;минут</span><h3>Подберём продукт под&nbsp;вашу задачу</h3><p>Без оплаты или с&nbsp;оплатой&nbsp;— подскажем, с&nbsp;чего начать. Оставьте заявку, специалист Академии свяжется и&nbsp;назначит время.</p></div>
+      <div class="rs-gcform"><p class="rs-gcform__ph">Здесь появится форма записи GetCourse (на&nbsp;сайте она загрузится автоматически).</p><script id="57e2d2c3b78978f6ca8bbc27974625f1c311bd6f" src="https://reginapr.ru/pl/lite/widget/script?id=1703438"></script></div>
+    </div>
     <div class="rs-contacts">
       <div class="rs-ct">
         <h3>Юлия&nbsp;— ответит на&nbsp;вопросы о&nbsp;программах</h3>
