@@ -313,7 +313,9 @@
 .rs-gift { margin-top: 110px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 48px 56px; border-radius: 30px; background: var(--red); color: #fff; }
 .rs-gift .rs-h2 { margin-top: 18px; font-size: 46px; }
 .rs-gift p { margin-top: 14px; font-weight: 500; font-size: 19px; line-height: 1.45; max-width: 620px; }
-.rs-gift__act { display: grid; justify-items: center; gap: 12px; }
+.rs-gift__act { display: grid; justify-items: stretch; gap: 10px; width: 420px; text-align: center; }
+.rs-gcform--gift { padding: 16px; border-radius: 22px; background: #fff; color: #000; }
+.rs-gcform--gift .rs-gcform__ph { min-height: 200px; }
 .rs-gift__act small { font-size: 14px; opacity: .9; }
 
 /* 8. Вопросы */
@@ -384,7 +386,7 @@
   .rs-gift { margin-top: 70px; grid-template-columns: minmax(0,1fr); padding: 28px 22px; gap: 24px; }
   .rs-gift .rs-h2 { font-size: 32px; }
   .rs-gift .rs-btn { width: 100%; justify-content: center; }
-  .rs-gift__act { justify-items: stretch; text-align: center; }
+  .rs-gift__act { justify-items: stretch; text-align: center; width: auto; }
   .rs-faqbox { padding: 28px 14px 18px; border-radius: 26px; }
   .rs-faqbox__obj { width: 84px; right: 4px; top: -80px; }
   .rs-sec--revs { padding-top: 110px; }
@@ -431,8 +433,7 @@
       <p>Тренды продвижения на&nbsp;ближайшие два года: 19 тенденций и&nbsp;58 инструментов в&nbsp;одном документе. Найдите свою стадию по&nbsp;методике «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;узнайте, с&nbsp;чего начать. С&nbsp;кейсами участников Академии.</p>
     </div>
     <div class="rs-gift__act">
-      <!-- [ФОРМА GETCOURSE: имя, почта, согласие на обработку данных → письмо с картой] -->
-      <a class="rs-btn rs-btn--w" href="#rs-gift-form-todo"><i aria-hidden="true" style="background:var(--red);color:#fff">↓</i>Скачать карту</a>
+      <div class="rs-gcform rs-gcform--gift"><p class="rs-gcform__ph">Здесь появится форма GetCourse: имя и&nbsp;почта (на&nbsp;сайте загрузится автоматически).</p><script id="f980c1c67246b833bfbeeef5175449df44d5f980" src="https://reginapr.ru/pl/lite/widget/script?id=1703437"></script></div>
       <small>Оставьте почту&nbsp;— карта придёт в&nbsp;письме</small>
     </div>
   </section>
