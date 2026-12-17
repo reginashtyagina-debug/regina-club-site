@@ -79,6 +79,11 @@
 .rs-path em { font-style: normal; font-weight: 700; font-size: 28px; color: var(--red); text-align: center; }
 .rs-path-note { margin-top: 14px; padding: 16px 30px; border-radius: 20px; background: rgba(255,255,255,.55); font-size: 17px; line-height: 1.4; }
 .rs-path-note b { color: var(--red); }
+.rs-consult { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 30px; border-radius: 20px; background: #fff; }
+.rs-consult b { display: block; font-weight: 700; font-size: 20px; text-transform: uppercase; }
+.rs-consult span { display: block; margin-top: 6px; font-size: 17px; line-height: 1.4; }
+.rs-consult .rs-btn { flex: none; }
+@media (max-width: 900px) { .rs-consult { flex-direction: column; align-items: stretch; padding: 22px 20px; } .rs-consult .rs-btn { justify-content: center; } }
 
 /* Липкое меню после первого экрана */
 .rs-sticky { position: fixed; z-index: 99; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 40px;
@@ -193,6 +198,7 @@
         <li><b>3</b><span>Личная стратегия</span><i>Годовое сопровождение</i></li>
       </ol>
       <p class="rs-path-note">Начните с&nbsp;любого формата и&nbsp;переходите на&nbsp;следующий уровень. Участники программы «От&nbsp;Анонима до&nbsp;Звезды» получают <b>Деловой клуб</b> на&nbsp;весь период обучения.</p>
+      <div class="rs-consult"><div><b>Не&nbsp;знаете, какая программа подойдёт?</b><span>Консультация 5&nbsp;минут: команда Академии подберёт формат под&nbsp;вашу задачу.</span></div><a class="rs-btn rs-btn--r" href="https://t.me/yulya_solo_pr" target="_blank" rel="noopener"><i aria-hidden="true">↗</i>Записаться на&nbsp;консультацию</a><!-- [ФОРМА GETCOURSE «Консультация»: имя, телефон или Telegram, согласие] --></div>
     </div>
   </section>
 
@@ -403,14 +409,14 @@
 <div class="rs-w">
   <section class="rs-gift" aria-labelledby="rs-gift-h">
     <div>
-      <span class="rs-pill rs-pill--k">Бесплатно</span>
-      <h2 class="rs-h2" id="rs-gift-h">10 инструментов продвижения 2027</h2>
-      <p>Подарок от&nbsp;Регины Штягиной: для эксперта, бизнеса и&nbsp;города. С&nbsp;методикой «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;кейсами участников.</p>
+      <span class="rs-pill rs-pill--k">Без оплаты</span>
+      <h2 class="rs-h2" id="rs-gift-h">Карта продвижения 2027–2028</h2>
+      <p>58 инструментов и&nbsp;19 тенденций в&nbsp;одном документе. Найдите свою стадию по&nbsp;методике «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;узнайте, с&nbsp;чего начать. С&nbsp;кейсами участников Академии.</p>
     </div>
     <div class="rs-gift__act">
-      <!-- [ФОРМА GETCOURSE: имя, почта, согласие на обработку данных → выдача PDF] -->
-      <a class="rs-btn rs-btn--w" href="#rs-gift-form-todo"><i aria-hidden="true" style="background:var(--red);color:#fff">↓</i>Получить подарок</a>
-      <small>Оставьте почту&nbsp;— пришлём PDF сразу</small>
+      <!-- [ФОРМА GETCOURSE: имя, почта, согласие на обработку данных → письмо с картой] -->
+      <a class="rs-btn rs-btn--w" href="#rs-gift-form-todo"><i aria-hidden="true" style="background:var(--red);color:#fff">↓</i>Скачать карту</a>
+      <small>Оставьте почту&nbsp;— карта придёт в&nbsp;письме</small>
     </div>
   </section>
 </div>
@@ -419,7 +425,7 @@
   <div class="rs-w">
     <h2 class="rs-h2" id="rs-faq-h">Вопросы и&nbsp;ответы</h2>
     <div class="rs-faq">
-      <details open><summary>С&nbsp;чего начать, если я&nbsp;впервые в&nbsp;Академии?</summary><p>С&nbsp;тест-драйва Делового клуба на&nbsp;30&nbsp;дней или с&nbsp;консультации по&nbsp;программе «От&nbsp;Анонима до&nbsp;Звезды». На&nbsp;консультации подскажем, какой формат подходит вашей задаче.</p></details>
+      <details open><summary>С&nbsp;чего начать, если я&nbsp;впервые в&nbsp;Академии?</summary><p>С&nbsp;карты продвижения&nbsp;— она без оплаты. Если хотите сразу выбрать программу, запишитесь на&nbsp;консультацию: за&nbsp;5&nbsp;минут команда Академии подскажет, какой формат подходит вашей задаче. Самый быстрый старт&nbsp;— тест-драйв Делового клуба на&nbsp;30&nbsp;дней.</p></details>
       <details><summary>Чем отличаются клуб, программа и&nbsp;годовое сопровождение?</summary><p>Клуб&nbsp;— окружение и&nbsp;регулярные встречи с&nbsp;экспертами. Программа «От&nbsp;Анонима до&nbsp;Звезды»&nbsp;— пошаговая система построения личного бренда из&nbsp;16 модулей. Годовое сопровождение&nbsp;— личная работа Регины над стратегией вашего бизнеса в&nbsp;течение года.</p></details>
       <details><summary>Что такое методика «От&nbsp;Анонима до&nbsp;Звезды»?</summary><p>Авторская система Регины Штягиной: путь от&nbsp;неизвестного специалиста до&nbsp;эксперта, которого рынок узнаёт первым. Через позиционирование, PR, медиа, инфлюенсеров и&nbsp;лидеров мнений.</p></details>
       <details><summary>Выдаёт ли Академия диплом?</summary><p>Да. По&nbsp;итогам программы «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;экзамена выдаётся диплом установленного образца. У&nbsp;Академии есть образовательная лицензия.</p></details>

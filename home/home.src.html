@@ -72,6 +72,11 @@
 .rs-path em { font-style: normal; font-weight: 700; font-size: 28px; color: var(--red); text-align: center; }
 .rs-path-note { margin-top: 14px; padding: 16px 30px; border-radius: 20px; background: rgba(255,255,255,.55); font-size: 17px; line-height: 1.4; }
 .rs-path-note b { color: var(--red); }
+.rs-consult { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 30px; border-radius: 20px; background: #fff; }
+.rs-consult b { display: block; font-weight: 700; font-size: 20px; text-transform: uppercase; }
+.rs-consult span { display: block; margin-top: 6px; font-size: 17px; line-height: 1.4; }
+.rs-consult .rs-btn { flex: none; }
+@media (max-width: 900px) { .rs-consult { flex-direction: column; align-items: stretch; padding: 22px 20px; } .rs-consult .rs-btn { justify-content: center; } }
 
 /* Липкое меню после первого экрана */
 .rs-sticky { position: fixed; z-index: 99; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 40px;
@@ -186,6 +191,7 @@
         <li><b>3</b><span>Личная стратегия</span><i>Годовое сопровождение</i></li>
       </ol>
       <p class="rs-path-note">Начните с&nbsp;любого формата и&nbsp;переходите на&nbsp;следующий уровень. Участники программы «От&nbsp;Анонима до&nbsp;Звезды» получают <b>Деловой клуб</b> на&nbsp;весь период обучения.</p>
+      <div class="rs-consult"><div><b>Не&nbsp;знаете, какая программа подойдёт?</b><span>Консультация 5&nbsp;минут: команда Академии подберёт формат под&nbsp;вашу задачу.</span></div><a class="rs-btn rs-btn--r" href="https://t.me/yulya_solo_pr" target="_blank" rel="noopener"><i aria-hidden="true">↗</i>Записаться на&nbsp;консультацию</a><!-- [ФОРМА GETCOURSE «Консультация»: имя, телефон или Telegram, согласие] --></div>
     </div>
   </section>
 
