@@ -5,14 +5,22 @@
 .rs-cases__nav button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--red); color: #fff; font: 700 22px/1 var(--f); cursor: pointer; }
 .rs-cases__nav button:disabled { opacity: .35; cursor: default; }
 .rs-cases__count { min-width: 64px; text-align: center; font-weight: 700; font-size: 18px; color: #fff; }
-.rs-cases__track { margin-top: 36px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
+.rs-cases__track { margin-top: 36px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; align-items: start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
 .rs-cases__track::-webkit-scrollbar { display: none; }
 .rs-case { scroll-snap-align: start; display: flex; flex-direction: column; padding: 24px; border-radius: 26px; background: var(--red); color: #fff; }
 .rs-case__head { min-height: 92px; display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; }
 .rs-case__head img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; }
 .rs-case h3 { font-weight: 700; font-size: 20px; line-height: 1.1; text-transform: uppercase; }
 .rs-case__head p { margin-top: 4px; font-weight: 500; font-size: 14px; line-height: 1.3; }
-.rs-case__box { margin-top: 20px; flex: 1; display: flex; flex-direction: column; padding: 22px; border-radius: 20px; background: #fff; color: #000; }
+.rs-case__tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.rs-case__tag { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 14px; background: #000; color: #fff; font-weight: 600; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+.rs-case__tag--o { background: transparent; border: 1px solid rgba(255,255,255,.7); }
+.rs-case__was { margin-top: 12px; font-size: 14px; line-height: 1.4; color: #555; }
+.rs-case__was b { color: #000; }
+.rs-case__proof { margin-top: 14px; }
+.rs-case__proof img { width: 100%; border-radius: 12px; border: 1px solid #eee; }
+.rs-case__proof figcaption { margin-top: 6px; font-size: 12px; color: #777; }
+.rs-case__box { margin-top: 14px; flex: 1; display: flex; flex-direction: column; padding: 22px; border-radius: 20px; background: #fff; color: #000; }
 .rs-case__num { font-weight: 700; font-size: 52px; line-height: .95; color: var(--red); letter-spacing: -.01em; }
 .rs-case__lbl { margin-top: 6px; font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .03em; }
 .rs-case__q { margin-top: 16px; padding-top: 16px; border-top: 1px solid #eee; font-weight: 500; font-size: 15px; line-height: 1.4; }
@@ -222,6 +230,7 @@
       <details><summary>Выдаёт ли Академия диплом?</summary><p>Да. По&nbsp;итогам программы «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;экзамена выдаётся диплом установленного образца. У&nbsp;Академии есть образовательная лицензия.</p></details>
       <details><summary>Сколько времени нужно в&nbsp;неделю?</summary><p>Минимум&nbsp;— 30 минут в&nbsp;день. Дальше всё зависит от&nbsp;результата, которого вы&nbsp;хотите достичь.</p></details>
       <details><summary>Можно ли оплатить из-за рубежа?</summary><p>Да, оплатить участие можно из-за рубежа.</p></details>
+      <details><summary>Что если программа не&nbsp;подойдёт?</summary><p>Возврат&nbsp;— по&nbsp;условиям <a href="https://reginapr.getcourse.ru/oferta_club" target="_blank" rel="noopener" style="border-bottom:1px solid #ccc">договора-оферты</a>.</p></details>
       <details><summary>Можно ли учиться из&nbsp;другой страны?</summary><p>Да. Программы проходят онлайн, среди участников&nbsp;— предприниматели из&nbsp;России, СНГ, Европы, США и&nbsp;Дубая.</p></details>
       <details><summary>Как попасть в&nbsp;годовое сопровождение?</summary><p>Заполнить анкету на&nbsp;странице сопровождения. После анкеты&nbsp;— собеседование. Набор в&nbsp;группу по&nbsp;заявке, стоимость&nbsp;— после собеседования.</p></details>
     </div>
