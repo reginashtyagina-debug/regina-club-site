@@ -234,7 +234,7 @@
 /* 5. Факты */
 .rs-facts { display: grid; grid-template-columns: 380px 1fr; gap: 24px; margin-top: 40px; }
 .rs-facts__ph { position: relative; border-radius: 30px; overflow: hidden; background: #111; min-height: 100%; }
-.rs-facts__ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.rs-facts__ph img, .rs-facts__ph video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 .rs-facts__ph span { position: absolute; left: 18px; bottom: 18px; right: 18px; padding: 12px 16px; border-radius: 16px; background: rgba(255,255,255,.92); font-weight: 600; font-size: 14px; line-height: 1.3; }
 .rs-facts__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .rs-fact { padding: 22px; border-radius: 22px; background: #fff; }
@@ -314,7 +314,7 @@
   .rs-case__num { font-size: 44px; }
   .rs-facts { grid-template-columns: minmax(0,1fr); }
   .rs-facts > *, .rs-facts__grid > * { min-width: 0; }
-  .rs-facts__ph { height: 420px; }
+  .rs-facts__ph { height: 560px; }
   .rs-facts__grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
   .rs-fact .rs-pill { white-space: normal; height: auto; min-height: 30px; padding: 6px 14px; }
   .rs-fact--fun { grid-template-columns: auto 1fr 90px; }
@@ -369,7 +369,7 @@
   <div class="rs-w">
     <h2 class="rs-h2" id="rs-facts-h">Факты о&nbsp;Регине</h2>
     <div class="rs-facts">
-      <figure class="rs-facts__ph"><img src="assets/stage.webp" width="760" height="900" alt="Регина Штягина на сцене бизнес-практикума «Бизнес-Рост 2024»" loading="lazy"><span>«Бизнес-Рост 2024», Башкирский театр оперы и&nbsp;балета</span></figure>
+      <figure class="rs-facts__ph"><video src="assets/stage.mp4" poster="assets/stage-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Бизнес-практикум «Бизнес-Рост 2024»: полный зал, Регина Штягина и спикеры на сцене"></video><span>«Бизнес-Рост 2024»: бизнес-практикум Регины Штягиной в&nbsp;Башкирском театре оперы и&nbsp;балета</span></figure>
       <div class="rs-facts__grid">
         <div class="rs-fact"><span class="rs-pill rs-pill--r">QOSH</span><p>Автор благотворительного проекта QOSH с&nbsp;журналом ELLE, дизайнером Диной Султановой и&nbsp;фондом «Мархамат». Три коллекции, вся выручка&nbsp;— на&nbsp;благотворительность: более 3&nbsp;млн&nbsp;₽ на&nbsp;лечение детей.</p></div>
         <div class="rs-fact"><span class="rs-pill rs-pill--r">Эфиры и&nbsp;публикации</span><p>Россия 24, БСТ, Business FM, «Маяк», «Комсомольская правда», Sobaka, «Стольник»&nbsp;— комментирует темы личного бренда, PR и&nbsp;предпринимательства.</p></div>
