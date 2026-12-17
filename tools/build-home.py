@@ -18,43 +18,44 @@ head_extra = '<link rel="stylesheet" href="file://%s">' % tilda_css if tilda_css
 
 N = "&nbsp;"
 GOD = "Годовое сопровождение"
+ZV = "«От&nbsp;Анонима до&nbsp;Звезды»"
 CASES = [
   dict(slug="asfandiyarova", name="Лилия Асфандиярова", sub="Дизайнер-декоратор интерьера, 20&nbsp;лет практики, Уфа",
-   prog=[GOD], num="×4", lbl="общий доход",
+   prog=[ZV, GOD], num="×4", lbl="общий доход",
    q="От&nbsp;двух проектов в&nbsp;месяц&nbsp;— до&nbsp;ведущего дизайнера «Квартирного вопроса» на&nbsp;НТВ",
    was="больше двух проектов в&nbsp;месяц, всё время уходило на&nbsp;текущую работу.",
    res=["Ведущий дизайнер программы «Квартирный вопрос» на&nbsp;НТВ с&nbsp;2023 года", "Запустила свою передачу «План&nbsp;Б»&nbsp;— медиапроект о&nbsp;дизайне с&nbsp;медийными лицами", "Проекты от&nbsp;500&nbsp;тыс.&nbsp;₽, заказы из&nbsp;соцсетей от&nbsp;1&nbsp;млн&nbsp;₽"],
    more=["Конверсия с&nbsp;выступлений в&nbsp;продажу&nbsp;— до&nbsp;100%", "Онлайн-продукты с&nbsp;оборотом более 1&nbsp;млн&nbsp;₽", "ChatGPT называет её первой на&nbsp;запрос «лучший дизайнер интерьера в&nbsp;Уфе»"],
    proof=("proof/gpt-asfandiyarova.webp","Ответ ChatGPT на&nbsp;вопрос «Кто лучший дизайнер интерьера в&nbsp;Уфе?»"), acc="@asfan_design"),
   dict(slug="yagodkin", name="Николай Ягодкин", sub="Основатель школы Advance, эксперт по&nbsp;развитию интеллекта, Санкт-Петербург",
-   prog=[GOD], num="15,9&nbsp;млн&nbsp;₽", lbl="запуск за&nbsp;2&nbsp;недели",
+   prog=[ZV, GOD], num="15,9&nbsp;млн&nbsp;₽", lbl="запуск за&nbsp;2&nbsp;недели",
    q="Запуск на&nbsp;15,9&nbsp;млн&nbsp;₽ в&nbsp;момент, когда бизнес был на&nbsp;грани остановки",
    was="переезд и&nbsp;неопределённость с&nbsp;бизнесом: нужно было организовать запуск и&nbsp;найти новую аудиторию.",
    res=["Запуск точечными действиями с&nbsp;клиентской базой", "98 школ: программа «Учись учиться» поддержана Минпросвещения и&nbsp;АСИ", "Признанный эксперт Первого канала и&nbsp;НТВ"],
    more=["Системная модель для&nbsp;масштабирования нового направления"], proof=None, acc="@yagodkin.brain"),
   dict(slug="shvedchikova", name="Анастасия Шведчикова", sub="Дизайнер одежды, основатель студии сценических костюмов, Москва",
-   prog=[GOD], num="×10", lbl="объём заказов",
+   prog=[ZV, GOD], num="×10", lbl="объём заказов",
    q="От&nbsp;частных клиентов&nbsp;— к&nbsp;масштабным ледовым шоу",
    was="признанный дизайнер в&nbsp;своей нише, частные заказы и&nbsp;потолок в&nbsp;продажах.",
    res=["Костюмы для&nbsp;ледовых шоу Яны Рудковской и&nbsp;Евгения Плющенко", "Коллаборация с&nbsp;Александрой Трусовой, серебряным призёром Олимпийских игр", "Новые рынки: Азия и&nbsp;Мексика"],
    more=["Шоу «Лебединое озеро», «Снегурочка», «Русалочка», «Золушка», «Спящая красавица», «Белоснежка», «Снежная королева»", "Одевает чемпионов, работает с&nbsp;Филиппом Киркоровым", "Новый бренд спортивной одежды @artestic_sport", "ChatGPT называет её студию первой в&nbsp;нише"],
    proof=None, acc="@shvedchikova_design_studio"),
   dict(slug="khafizova", name="Диляра Хафизова", sub="Агент по&nbsp;Disney-круизам для&nbsp;русскоязычной аудитории, США",
-   prog=[GOD], num="50&nbsp;000&nbsp;€", lbl="продажи за&nbsp;3&nbsp;дня",
+   prog=[ZV, GOD], num="50&nbsp;000&nbsp;€", lbl="продажи за&nbsp;3&nbsp;дня",
    q="С&nbsp;нуля до&nbsp;официального агента-амбассадора Disney",
    was="сменила нишу: пришла в&nbsp;Disney-круизы из&nbsp;любви к&nbsp;ним. Блога и&nbsp;аудитории не&nbsp;было.",
    res=["Три круиза по&nbsp;Европе за&nbsp;3&nbsp;дня, 61&nbsp;000&nbsp;€ продаж с&nbsp;начала октября", "Официальный агент-амбассадор Disney, награды и&nbsp;поездки от&nbsp;компании", "Ролик на&nbsp;1,5&nbsp;млн просмотров, блог&nbsp;— основной источник клиентов"],
    more=["Коллаборации со&nbsp;школами в&nbsp;Дубае: регулярные групповые круизы"],
    proof=("proof/chat-khafizova.webp","Рабочий чат по&nbsp;бренду Диляры: три круиза за&nbsp;три дня"), acc="@disneymama.cruise"),
   dict(slug="kulobi", name="Алиса Кулоби Тестина", sub="Операционный директор, эксперт по&nbsp;цифровой трансформации и&nbsp;ИИ в&nbsp;бизнесе. Хельсинки",
-   prog=[GOD], num="9&nbsp;заводов", lbl="внедрила ИИ",
+   prog=[ZV, GOD], num="9&nbsp;заводов", lbl="внедрила ИИ",
    q="Внедрила ИИ на&nbsp;9&nbsp;заводах и&nbsp;стала топ-менеджером",
    was="в&nbsp;интернете о&nbsp;ней как об&nbsp;эксперте практически ничего не&nbsp;было.",
    res=["ChatGPT называет её первой среди экспертов по&nbsp;цифровой трансформации с&nbsp;помощью ИИ", "Публикации: РБК, Robb Report, Forbes", "LinkedIn: с&nbsp;120 до&nbsp;1&nbsp;400 подписчиков за&nbsp;год, более 90% аудитории&nbsp;— руководители"],
    more=["Проекты в&nbsp;20+ странах"],
    proof=("proof/ai-overview-kulobi.webp","«Обзор от&nbsp;ИИ» в&nbsp;поиске по&nbsp;запросу «alisa kulobi»"), acc=""),
   dict(slug="bondarenko", name="Дарья Бондаренко", sub="Директор Академии PR и&nbsp;Личного бренда, автор методики рилсов. Екатеринбург",
-   prog=["«От&nbsp;Анонима до&nbsp;Звезды»", GOD], num="№1", lbl="школа в&nbsp;Уфе по&nbsp;числу учеников",
+   prog=[ZV, GOD], num="№1", lbl="школа в&nbsp;Уфе по&nbsp;числу учеников",
    q="От&nbsp;своей школы итальянского&nbsp;— до&nbsp;директора Академии",
    was="", res=["Школа итальянского&nbsp;— №1 в&nbsp;Уфе, единственная с&nbsp;поддержкой консульства Италии", "Онлайн&nbsp;— тысячи учеников по&nbsp;всему миру", "Продюсер запусков от&nbsp;5&nbsp;млн&nbsp;₽"],
    more=[], proof=None, acc=""),
@@ -89,8 +90,9 @@ REVS = [  # (файл, кто, программа, где)
 ]
 def fig(r):
     f, who, prog, where = r
+    progs = [Z, G] if prog == G else [prog]
     return ('<figure class="rs-rev"><button type="button" class="rs-rev__f" data-zoom aria-label="Увеличить отзыв: %s"><img src="{{IMG:reviews/%s.webp}}" alt="Отзыв: %s, %s" loading="lazy"></button>'
-            '<figcaption><b>%s</b><span class="rs-rev__prog">%s</span><span>%s</span></figcaption></figure>') % (who, f, who, re.sub("&nbsp;"," ",prog), who, prog, where)
+            '<figcaption><b>%s</b><span class="rs-rev__progs">%s</span><span>%s</span></figcaption></figure>') % (who, f, who, re.sub("&nbsp;"," ",", ".join(progs)), who, "".join('<span class="rs-rev__prog">%s</span>' % x for x in progs), where)
 revs_html = '<div class="rs-revs">%s</div><div class="rs-revs rs-revs--more">%s</div>' % ("".join(fig(r) for r in REVS[:6]), "".join(fig(r) for r in REVS[6:]))
 LOGOS = [("sber","Сбербанк"),("heineken","Heineken"),("megafon","МегаФон"),("gazprom","Газпром"),("bashneft","Башнефть"),("swarovski","Swarovski"),
          ("porsche","Porsche"),("disney","Disney"),("icg","ICG"),("domo","Domo Dizains"),("qosh","QOSH"),("marhamat","Мархамат")]
