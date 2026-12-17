@@ -5,7 +5,7 @@
 .rs-cases__nav button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--red); color: #fff; font: 700 22px/1 var(--f); cursor: pointer; }
 .rs-cases__nav button:disabled { opacity: .35; cursor: default; }
 .rs-cases__count { min-width: 64px; text-align: center; font-weight: 700; font-size: 18px; color: #fff; }
-.rs-cases__track { margin-top: 36px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; align-items: start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
+.rs-cases__track { margin-top: 36px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; align-items: stretch; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
 .rs-cases__track::-webkit-scrollbar { display: none; }
 .rs-case { scroll-snap-align: start; display: flex; flex-direction: column; padding: 24px; border-radius: 26px; background: var(--red); color: #fff; }
 .rs-case__head { min-height: 92px; display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; }
@@ -13,7 +13,7 @@
 .rs-case h3 { font-weight: 700; font-size: 20px; line-height: 1.1; text-transform: uppercase; }
 .rs-case__head p { margin-top: 4px; font-weight: 500; font-size: 14px; line-height: 1.3; }
 .rs-case__tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
-.rs-case__tag { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 14px; background: #000; color: #fff; font-weight: 600; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+.rs-case__tag { display: inline-flex; align-items: center; min-height: 26px; padding: 5px 12px; line-height: 1.25; border-radius: 14px; background: #000; color: #fff; font-weight: 600; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
 .rs-case__tag--o { background: transparent; border: 1px solid rgba(255,255,255,.7); }
 .rs-case__was { margin-top: 12px; font-size: 14px; line-height: 1.4; color: #555; }
 .rs-case__was b { color: #000; }
@@ -27,6 +27,9 @@
 .rs-case__res { margin-top: 14px; display: grid; gap: 8px; }
 .rs-case__res li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.35; }
 .rs-case__res li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.rs-case__more { margin-top: 14px; }
+.rs-case__open { align-self: flex-start; margin-top: auto; height: 40px; padding: 0 18px; border: 0; border-radius: 22px; background: #000; color: #fff; font: 600 13px var(--f); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.rs-case__box > .rs-case__res { margin-bottom: 18px; }
 .rs-case details { margin-top: 12px; }
 .rs-case summary { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 22px; background: #000; color: #fff; font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; list-style: none; }
 .rs-case summary::-webkit-details-marker { display: none; }
@@ -75,7 +78,7 @@
 .rs-diploma p { margin-top: 16px; font-weight: 500; font-size: 19px; line-height: 1.45; color: #000; max-width: 560px; }
 .rs-diploma .rs-btn { margin-top: 26px; border: 0; cursor: pointer; font-family: var(--f); }
 .rs-diploma__doc { padding: 0; border: 0; background: none; cursor: zoom-in; }
-.rs-diploma__doc img { width: 100%; border-radius: 10px; transform: rotate(3deg); box-shadow: 0 30px 50px rgba(0,0,0,.18); }
+.rs-diploma__doc img { width: 100%; border-radius: 10px; box-shadow: 0 20px 40px rgba(0,0,0,.12); }
 .rs-diploma p + p { margin-top: 10px; }
 .rs-cert { padding: 0; border: 0; border-radius: 18px; max-width: min(92vw, 760px); max-height: 92vh; }
 .rs-cert::backdrop { background: rgba(0,0,0,.6); }
@@ -87,11 +90,30 @@
 .rs-gift { margin-top: 110px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 48px 56px; border-radius: 30px; background: var(--red); color: #fff; }
 .rs-gift .rs-h2 { margin-top: 18px; font-size: 46px; }
 .rs-gift p { margin-top: 14px; font-weight: 500; font-size: 19px; line-height: 1.45; max-width: 620px; }
-.rs-gift__act { display: grid; justify-items: stretch; gap: 10px; width: 420px; text-align: center; }
-.rs-gcform--gift { padding: 16px; border-radius: 22px; background: #fff; color: #000; }
-.rs-gcform--gift .rs-gcform__ph { min-height: 200px; }
+.rs-gift__act { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.rs .rs-gift__act .rs-btn { border: 0; cursor: pointer; font-family: var(--f); }
 .rs-gift__act small { font-size: 14px; opacity: .9; }
 
+.rs-modal { width: min(92vw, 560px); max-height: 92vh; padding: 28px; border: 0; border-radius: 24px; background: #fff; color: #000; font-family: var(--f); }
+.rs-modal::backdrop { background: rgba(0,0,0,.6); }
+.rs-modal form { position: sticky; top: 0; height: 0; text-align: right; z-index: 2; }
+.rs-modal form button { width: 40px; height: 40px; margin: -12px -12px 0 0; border: 0; border-radius: 50%; background: #000; color: #fff; font-size: 20px; cursor: pointer; }
+.rs-modal h3 { padding-right: 40px; font-weight: 700; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
+.rs-modal > p { margin-top: 8px; font-size: 16px; line-height: 1.4; color: #444; }
+.rs-modal .rs-gcform { margin-top: 16px; }
+.rs-modal--case { width: min(94vw, 680px); padding: 0; background: var(--red); }
+.rs-modal--case form button { margin: 12px 12px 0 0; }
+.rs-modal--case .rs-case { scroll-snap-align: none; }
+.rs-modal--case .rs-case__more { display: block !important; }
+.rs-modal--case .rs-case__box > .rs-case__res { margin-bottom: 0; }
+.rs-modal--case .rs-case__more { margin-top: 0; }
+.rs-modal--case .rs-case__more > .rs-case__res { margin-top: 8px; }
+.rs-modal--case .rs-case__acc { margin-top: 16px; }
+.rs-modal--case [data-case-open] { display: none; }
+.rs-gcform { min-height: 120px; }
+.rs-gcform iframe { width: 100% !important; }
+.rs-gcform__ph { display: grid; place-items: center; min-height: 240px; padding: 20px; border: 2px dashed #ddd; border-radius: 18px; color: #888; text-align: center; font-size: 15px; }
+.rs-gcform:has(iframe) .rs-gcform__ph { display: none; }
 /* 8. Вопросы */
 .rs-cloudsep { position: relative; z-index: 0; height: 0; pointer-events: none; }
 .rs-cloudsep img { position: absolute; left: 50%; top: -90px; width: min(1400px, 120%); transform: translateX(-50%); opacity: .95; }
@@ -119,12 +141,6 @@
 .rs-end { position: relative; margin-top: 110px; padding: 90px 0 40px; background: url({{IMG:meadow.webp}}) center bottom / cover no-repeat; }
 .rs-end::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--sky) 0%, rgba(143,208,227,.2) 45%, rgba(0,0,0,0) 100%); }
 .rs-end > * { position: relative; }
-.rs-consultform { margin-top: 36px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; }
-.rs-consultform h3 { margin-top: 16px; font-size: 28px; line-height: 1.1; }
-.rs-gcform { min-height: 120px; }
-.rs-gcform iframe { width: 100% !important; }
-.rs-gcform__ph { display: grid; place-items: center; min-height: 260px; padding: 20px; border: 2px dashed #ddd; border-radius: 18px; color: #888; text-align: center; font-size: 15px; }
-.rs-gcform:has(iframe) .rs-gcform__ph { display: none; }
 .rs-contacts { margin-top: 36px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
 .rs-ct { padding: 32px; border-radius: 26px; background: #fff; }
 .rs-ct h3 { font-weight: 700; font-size: 24px; text-transform: uppercase; }
@@ -173,8 +189,6 @@
   .rs-logos img { max-width: 120px; max-height: 36px; }
   .rs-end { margin-top: 70px; padding-top: 60px; }
   .rs-contacts { grid-template-columns: 1fr; }
-  .rs-consultform { grid-template-columns: minmax(0,1fr); gap: 18px; }
-  .rs-consultform h3 { font-size: 22px; }
   .rs-ct { padding: 24px 20px; }
   .rs-foot { margin-top: 90px; }
 }
@@ -184,7 +198,7 @@
   <div class="rs-w">
     <div class="rs-cases__top">
       <div><h2 class="rs-h2" id="rs-cases-h">Кейсы</h2><p class="rs-lead">Предприниматели и&nbsp;эксперты, которые прошли путь от&nbsp;Анонима до&nbsp;Звезды</p></div>
-      <div class="rs-cases__nav"><button type="button" data-cases="-1" aria-label="Назад">←</button><span class="rs-cases__count" data-cases-count>1 / 6</span><button type="button" data-cases="1" aria-label="Вперёд">→</button></div>
+      <div class="rs-cases__nav"><button type="button" data-cases="-1" aria-label="Назад">←</button><span class="rs-cases__count" data-cases-count>1 / 7</span><button type="button" data-cases="1" aria-label="Вперёд">→</button></div>
     </div>
     <div class="rs-cases__track" data-cases-track>
       {{CASES}}
@@ -201,7 +215,7 @@
       <p>Тренды продвижения на&nbsp;ближайшие два года: 19 тенденций и&nbsp;58 инструментов в&nbsp;одном документе. Найдите свою стадию по&nbsp;методике «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;узнайте, с&nbsp;чего начать. С&nbsp;кейсами участников Академии.</p>
     </div>
     <div class="rs-gift__act">
-      <div class="rs-gcform rs-gcform--gift"><p class="rs-gcform__ph">Здесь появится форма GetCourse: имя и&nbsp;почта (на&nbsp;сайте загрузится автоматически).</p><script id="f980c1c67246b833bfbeeef5175449df44d5f980" src="https://reginapr.ru/pl/lite/widget/script?id=1703437"></script></div>
+      <button type="button" class="rs-btn rs-btn--w" data-open="map"><i aria-hidden="true" style="background:var(--red);color:#fff">↓</i>Скачать карту</button>
       <small>Оставьте почту&nbsp;— карта придёт в&nbsp;письме</small>
     </div>
   </section>
@@ -245,6 +259,9 @@
     <button type="button" class="rs-diploma__doc" data-cert-open aria-label="Открыть выписку из реестра лицензий"><img src="{{IMG:license-top.webp}}" width="685" height="475" alt="Выписка из реестра лицензий Министерства образования и науки Республики Башкортостан: лицензия № Л035-01198-02/00992040 от 20.12.2023, дополнительное профессиональное образование" loading="lazy"></button>
   </section>
 </div>
+<dialog class="rs-modal" data-modal="map" aria-label="Карта продвижения 2027–2028"><form method="dialog"><button aria-label="Закрыть">×</button></form><h3>Карта продвижения 2027–2028</h3><p>Оставьте имя и&nbsp;почту&nbsp;— карта придёт в&nbsp;письме.</p><div class="rs-gcform" data-gc-id="f980c1c67246b833bfbeeef5175449df44d5f980" data-gc-src="https://reginapr.ru/pl/lite/widget/script?id=1703437"><p class="rs-gcform__ph">Здесь появится форма GetCourse (на&nbsp;сайте загрузится автоматически).</p></div></dialog>
+<dialog class="rs-modal" data-modal="consult" aria-label="Консультация 5 минут"><form method="dialog"><button aria-label="Закрыть">×</button></form><h3>Консультация 5&nbsp;минут</h3><p>Оставьте заявку&nbsp;— специалист Академии свяжется и&nbsp;назначит время.</p><div class="rs-gcform" data-gc-id="57e2d2c3b78978f6ca8bbc27974625f1c311bd6f" data-gc-src="https://reginapr.ru/pl/lite/widget/script?id=1703438"><p class="rs-gcform__ph">Здесь появится форма GetCourse (на&nbsp;сайте загрузится автоматически).</p></div></dialog>
+<dialog class="rs-modal rs-modal--case" data-modal="case" aria-label="Кейс"><form method="dialog"><button aria-label="Закрыть">×</button></form><div data-case-body></div></dialog>
 <dialog class="rs-zoom" data-zoom-dlg><form method="dialog"><button aria-label="Закрыть">×</button></form><img alt="Отзыв участника Академии"></dialog>
 <dialog class="rs-cert" data-cert><form method="dialog"><button aria-label="Закрыть">×</button></form><img src="{{IMG:license.webp}}" alt="Выписка из реестра лицензий на образовательную деятельность" loading="lazy"></dialog>
 
@@ -270,13 +287,9 @@
   <div class="rs-w">
     <h2 class="rs-h2" id="rs-ct-h">Контакты</h2>
     <p class="rs-lead">Ответим на&nbsp;вопросы и&nbsp;поможем выбрать формат</p>
-    <div class="rs-ct rs-consultform" id="rs-consult">
-      <div class="rs-consultform__txt"><span class="rs-pill rs-pill--r">Консультация 5&nbsp;минут</span><h3>Подберём продукт под&nbsp;вашу задачу</h3><p>Без оплаты или с&nbsp;оплатой&nbsp;— подскажем, с&nbsp;чего начать. Оставьте заявку, специалист Академии свяжется и&nbsp;назначит время.</p></div>
-      <div class="rs-gcform"><p class="rs-gcform__ph">Здесь появится форма записи GetCourse (на&nbsp;сайте она загрузится автоматически).</p><script id="57e2d2c3b78978f6ca8bbc27974625f1c311bd6f" src="https://reginapr.ru/pl/lite/widget/script?id=1703438"></script></div>
-    </div>
     <div class="rs-contacts">
       <div class="rs-ct">
-        <h3>Юлия&nbsp;— ответит на&nbsp;вопросы о&nbsp;программах</h3>
+        <h3>Юлия Соло&nbsp;— ответит на&nbsp;вопросы о&nbsp;программах</h3>
         <p><a href="https://t.me/yulya_solo_pr" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/79160447419" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://max.ru/u/f9LHodD0cOKMJb_S2fQPg_xSzds-I7sOWH6ZJV-sJWBOIfm4oShBdvusUJY" target="_blank" rel="noopener">MAX</a> · <a href="tel:+79160447419">+7&nbsp;916&nbsp;044&nbsp;7419</a></p>
         <div class="rs-ct__btns"><a class="rs-btn rs-btn--r" href="https://t.me/yulya_solo_pr" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a><a class="rs-btn rs-btn--k" href="https://wa.me/79160447419" target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
@@ -303,6 +316,15 @@
     document.querySelectorAll("[data-cases]").forEach(function (b) { b.addEventListener("click", function () { var w = cards[0].getBoundingClientRect().width + 24; tr.scrollBy({ left: w * +b.dataset.cases, behavior: "smooth" }); }); });
     tr.addEventListener("scroll", upd, { passive: true }); upd();
   }
+  document.querySelectorAll("[data-open]").forEach(function (b) { b.addEventListener("click", function (e) {
+    e.preventDefault(); var d = document.querySelector('[data-modal="' + b.dataset.open + '"]'); if (!d || !d.showModal) return;
+    var g = d.querySelector("[data-gc-src]");
+    if (g && !g.dataset.loaded) { var s = document.createElement("script"); s.id = g.dataset.gcId; s.src = g.dataset.gcSrc; s.onload = function () { document.dispatchEvent(new Event("StartWidget" + g.dataset.gcId)); }; g.appendChild(s); g.dataset.loaded = "1"; }
+    d.showModal(); }); });
+  var cm = document.querySelector('[data-modal="case"]');
+  document.querySelectorAll("[data-case-open]").forEach(function (b) { b.addEventListener("click", function () {
+    if (!cm || !cm.showModal) return; var a = b.closest(".rs-case").cloneNode(true);
+    var body = cm.querySelector("[data-case-body]"); body.innerHTML = ""; body.appendChild(a); cm.showModal(); }); });
   var zd = document.querySelector("[data-zoom-dlg]");
   if (zd && zd.showModal) document.querySelectorAll("[data-zoom]").forEach(function (b) { b.addEventListener("click", function () { zd.querySelector("img").src = b.querySelector("img").src; zd.showModal(); }); });
   var rv = document.querySelector("[data-revs]"), rb = document.querySelector("[data-revs-btn]");

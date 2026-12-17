@@ -67,19 +67,33 @@
 .rs-prog__obj { position: relative; justify-self: center; width: 300px; animation: rs-sway 6s ease-in-out infinite; }
 .rs-prog__obj--wide { width: 340px; }
 @keyframes rs-sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
-.rs-path { margin-top: 24px; display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: center; padding: 22px 30px; border-radius: 24px; background: #fff; }
-.rs-path li { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: center; }
-.rs-path li b { grid-row: span 2; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; font-size: 20px; }
-.rs-path li span { font-weight: 700; font-size: 18px; text-transform: uppercase; }
-.rs-path li i { font-style: normal; font-size: 15px; color: #555; }
-.rs-path em { font-style: normal; font-weight: 700; font-size: 28px; color: var(--red); text-align: center; }
-.rs-path-note { margin-top: 14px; padding: 16px 30px; border-radius: 20px; background: rgba(255,255,255,.55); font-size: 17px; line-height: 1.4; }
-.rs-path-note b { color: var(--red); }
-.rs-consult { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 30px; border-radius: 20px; background: #fff; }
-.rs-consult b { display: block; font-weight: 700; font-size: 20px; text-transform: uppercase; }
-.rs-consult span { display: block; margin-top: 6px; font-size: 17px; line-height: 1.4; }
-.rs-consult .rs-btn { flex: none; }
-@media (max-width: 900px) { .rs-consult { flex-direction: column; align-items: stretch; padding: 22px 20px; } .rs-consult .rs-btn { justify-content: center; } }
+.rs-steps { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; align-items: end; }
+.rs .rs-step { color: #fff; }
+.rs-step { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 24px; border-radius: 24px; color: #fff; transition: transform .2s; }
+.rs-step:hover { transform: translateY(-4px); }
+.rs-step--1 { height: 160px; background: var(--red); } .rs-step--2 { height: 210px; background: var(--green); } .rs-step--3 { height: 260px; background: #000; }
+.rs-step b { position: absolute; top: 18px; left: 22px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #000; font-size: 19px; }
+.rs-step::after { content: "↗"; position: absolute; top: 16px; right: 20px; font-weight: 700; font-size: 26px; }
+.rs-step span { font-weight: 700; font-size: 22px; line-height: 1.1; text-transform: uppercase; }
+.rs-step i { margin-top: 4px; font-style: normal; font-size: 15px; opacity: .9; }
+.rs-consult { margin-top: 14px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; padding: 26px 30px; border-radius: 24px; background: #000; color: #fff; }
+.rs-consult__ph { text-align: center; }
+.rs-consult__ph img { width: 96px; height: 96px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; }
+.rs-consult__ph figcaption { margin-top: 6px; font-size: 13px; opacity: .8; }
+.rs-consult h3 { margin-top: 12px; font-weight: 700; font-size: 26px; text-transform: uppercase; }
+.rs-consult ul { margin-top: 10px; display: grid; gap: 4px; }
+.rs-consult li { position: relative; padding-left: 18px; font-size: 16px; line-height: 1.4; }
+.rs-consult li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.rs .rs-consult .rs-btn { min-width: 0; border: 0; cursor: pointer; font-family: var(--f); }
+@media (max-width: 900px) {
+  .rs-steps { gap: 6px; }
+  .rs-step { padding: 12px 10px; border-radius: 16px; } .rs-step--1 { height: 130px; } .rs-step--2 { height: 165px; } .rs-step--3 { height: 200px; }
+  .rs-step b { top: 10px; left: 10px; width: 30px; height: 30px; font-size: 15px; } .rs-step::after { top: 8px; right: 10px; font-size: 18px; }
+  .rs-step span { font-size: 13px; } .rs-step i { font-size: 11px; line-height: 1.25; }
+  .rs-consult { grid-template-columns: auto 1fr; gap: 16px; padding: 22px 18px; }
+  .rs-consult .rs-btn { grid-column: 1 / -1; justify-content: center; }
+  .rs-consult__ph img { width: 72px; height: 72px; } .rs-consult h3 { font-size: 20px; }
+}
 
 /* Липкое меню после первого экрана */
 .rs-sticky { position: fixed; z-index: 99; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 40px;
@@ -126,8 +140,6 @@
   .rs-prog__obj { position: absolute; right: -6px; top: -34px; width: 84px; }
   .rs-prog__obj--wide { width: 110px; }
   .rs-prog h3 { padding-right: 56px; }
-  .rs-path { grid-template-columns: 1fr; row-gap: 8px; padding: 18px 20px; }
-  .rs-path em { transform: rotate(90deg); line-height: 1; }
 }
 </style>
 
@@ -208,12 +220,20 @@
           <img class="rs-prog__obj" src="{{IMG:torso.webp}}" width="407" height="634" alt="">
         </article>
       </div>
-      <ol class="rs-path" aria-label="Путь в Академии">
-        <li><b>1</b><span>Окружение</span><i>Деловой клуб</i></li><em aria-hidden="true">→</em>
-        <li><b>2</b><span>Система</span><i>«От&nbsp;Анонима до&nbsp;Звезды»</i></li><em aria-hidden="true">→</em>
-        <li><b>3</b><span>Личная стратегия</span><i>Годовое сопровождение</i></li>
-      </ol>
-      <div class="rs-consult"><div><b>Не&nbsp;знаете, какая программа подойдёт?</b><span>Консультация 5&nbsp;минут: подберём продукт под&nbsp;вашу задачу&nbsp;— без оплаты или с&nbsp;оплатой. Оставьте заявку, специалист Академии свяжется и&nbsp;назначит время.</span></div><a class="rs-btn rs-btn--r" href="#rs-consult"><i aria-hidden="true">↗</i>Записаться на&nbsp;консультацию</a><!-- [ФОРМА GETCOURSE «Консультация»: ФИО, почта, телефон, «Какая задача стоит перед вами?», согласие на обработку данных → «Спасибо! Специалист свяжется с вами и назначит время»] --></div>
+      <div class="rs-steps" aria-label="Путь в Академии">
+        <a class="rs-step rs-step--1" href="https://reginashtyagina.ru/club"><b>1</b><span>Окружение</span><i>Деловой клуб</i></a>
+        <a class="rs-step rs-step--2" href="https://reginashtyagina.ru/zvezda"><b>2</b><span>Система</span><i>«От&nbsp;Анонима до&nbsp;Звезды»</i></a>
+        <a class="rs-step rs-step--3" href="https://reginashtyagina.ru/legenda"><b>3</b><span>Личная стратегия</span><i>Годовое сопровождение</i></a>
+      </div>
+      <div class="rs-consult">
+        <figure class="rs-consult__ph"><img src="{{IMG:solo.webp}}" width="240" height="240" alt="Юлия Соло" loading="lazy"><figcaption>Юлия Соло</figcaption></figure>
+        <div class="rs-consult__txt">
+          <span class="rs-pill rs-pill--r">Консультация 5&nbsp;минут</span>
+          <h3>Не&nbsp;знаете, с&nbsp;чего начать?</h3>
+          <ul><li>Разберём вашу задачу</li><li>Подскажем формат: клуб, «От&nbsp;Анонима до&nbsp;Звезды» или годовое</li><li>Расскажем об&nbsp;условиях и&nbsp;рассрочке</li></ul>
+        </div>
+        <button type="button" class="rs-btn rs-btn--w" data-open="consult"><i aria-hidden="true" style="background:var(--red);color:#fff">↗</i>Записаться на&nbsp;консультацию</button>
+      </div>
     </div>
   </section>
 

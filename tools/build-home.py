@@ -58,6 +58,12 @@ CASES = [
    prog=[ZV, GOD], num="№1", lbl="школа в&nbsp;Уфе по&nbsp;числу учеников",
    q="От&nbsp;своей школы итальянского&nbsp;— до&nbsp;директора Академии",
    was="", res=["Школа итальянского&nbsp;— №1 в&nbsp;Уфе, единственная с&nbsp;поддержкой консульства Италии", "Онлайн&nbsp;— тысячи учеников по&nbsp;всему миру", "Продюсер запусков от&nbsp;5&nbsp;млн&nbsp;₽"],
+   more=["Выпускница программы «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;годового сопровождения", "Ведёт рубрику о&nbsp;соцсетях и&nbsp;воронках в&nbsp;Деловом клубе"], proof=None, acc=""),
+  dict(slug="gorina", name="Лилия Горина", sub="Бухгалтер и&nbsp;налоговый консультант для&nbsp;бизнеса",
+   prog=[], num="×5", lbl="оборот бизнеса",
+   q="От&nbsp;клиентов только по&nbsp;рекомендации&nbsp;— до&nbsp;выступления перед 500 предпринимателями",
+   was="потолок в&nbsp;заработке, единственный канал продаж&nbsp;— рекомендации знакомых.",
+   res=["Оборот бизнеса вырос в&nbsp;5&nbsp;раз", "Выступление перед 500 предпринимателями", "20+ предпринимателей на&nbsp;её регулярных встречах"],
    more=[], proof=None, acc=""),
 ]
 def li(xs): return "".join("<li>%s</li>" % x for x in xs)
@@ -66,8 +72,8 @@ for c in CASES:
     inner = ""
     if c["more"]: inner += '<ul class="rs-case__res">%s</ul>' % li(c["more"])
     if c["proof"]: inner += '<figure class="rs-case__proof"><img src="{{IMG:%s}}" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>' % (c["proof"][0], re.sub(r"&nbsp;"," ",c["proof"][1]), c["proof"][1])
-    det = '<details><summary>Развернуть кейс</summary>%s</details>' % inner if inner else ""
-    tags = '<span class="rs-case__tag">%s</span>' % " → ".join(c["prog"]) + '<span class="rs-case__tag rs-case__tag--o">Деловой клуб</span>'
+    det = '<div class="rs-case__more" hidden>%s</div><button type="button" class="rs-case__open" data-case-open>Развернуть кейс</button>' % inner
+    tags = ('<span class="rs-case__tag">%s</span>' % " → ".join(c["prog"]) if c["prog"] else "") + '<span class="rs-case__tag rs-case__tag--o">Деловой клуб</span>'
     was = '<p class="rs-case__was"><b>Было:</b> %s</p>' % c["was"] if c["was"] else ""
     cases_html += ('<article class="rs-case"><div class="rs-case__head"><img src="{{IMG:case-%s.webp}}" width="240" height="240" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p></div></div>'
       '<div class="rs-case__tags">%s</div>'
@@ -93,7 +99,7 @@ def fig(r):
     progs = prog if isinstance(prog, list) else ([Z, G] if prog == G else [prog])
     return ('<figure class="rs-rev"><button type="button" class="rs-rev__f" data-zoom aria-label="Увеличить отзыв: %s"><img src="{{IMG:reviews/%s.webp}}" alt="Отзыв: %s, %s" loading="lazy"></button>'
             '<figcaption><b>%s</b><span class="rs-rev__progs">%s</span><span>%s</span></figcaption></figure>') % (who, f, who, re.sub("&nbsp;"," ",", ".join(progs)), who, "".join('<span class="rs-rev__prog">%s</span>' % x for x in progs), where)
-revs_html = '<div class="rs-revs">%s</div><div class="rs-revs rs-revs--more">%s</div>' % ("".join(fig(r) for r in REVS[:6]), "".join(fig(r) for r in REVS[6:]))
+revs_html = '<div class="rs-revs">%s</div><div class="rs-revs rs-revs--more">%s</div>' % ("".join(fig(r) for r in REVS[:3]), "".join(fig(r) for r in REVS[3:]))
 LOGOS = [("sber","Сбербанк"),("heineken","Heineken"),("megafon","МегаФон"),("gazprom","Газпром"),("bashneft","Башнефть"),("swarovski","Swarovski"),
          ("porsche","Porsche"),("disney","Disney"),("icg","ICG"),("domo","Domo Dizains"),("qosh","QOSH"),("marhamat","Мархамат")]
 logos_html = "".join('<li><img src="{{IMG:logos/%s.%s}}" alt="%s" loading="lazy"></li>' % (s, "svg" if s=="swarovski" else "webp", n) for s,n in LOGOS)
