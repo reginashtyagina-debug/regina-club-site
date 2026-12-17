@@ -91,8 +91,10 @@
 .rs-faq p { padding-bottom: 24px; font-weight: 500; font-size: 17px; line-height: 1.5; max-width: 900px; }
 
 /* 9. СМИ и логотипы */
-.rs-media { margin-top: 28px; display: flex; flex-wrap: nowrap; gap: 10px; justify-content: space-between; }
-.rs-media li { flex: 1; display: grid; place-items: center; height: 64px; padding: 0 10px; border-radius: 16px; background: #fff; font-weight: 700; font-size: 14px; text-align: center; white-space: nowrap; }
+.rs-media { margin-top: 20px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.rs-media li { display: grid; place-items: center; height: 72px; padding: 0 14px; border-radius: 16px; background: #fff; }
+.rs-media img[alt="Радио «Маяк»"], .rs-media img[alt="Собака.ru"] { max-height: 44px; }
+.rs-media img { max-width: 100%; max-height: 32px; width: auto; height: auto; object-fit: contain; }
 .rs-logos { margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .rs-logos li { display: grid; place-items: center; height: 110px; padding: 22px 30px; border-radius: 20px; background: #fff; }
 .rs-logos img { max-width: 170px; max-height: 46px; width: auto; height: auto; object-fit: contain; }
@@ -139,7 +141,7 @@
   .rs-gift__act { justify-items: stretch; text-align: center; }
   .rs-faq details { padding: 0 20px; }
   .rs-faq summary { font-size: 17px; min-height: 66px; }
-  .rs-media { flex-wrap: wrap; } .rs-media li { flex: 1 1 calc(50% - 10px); height: 54px; font-size: 13px; }
+  .rs-media { grid-template-columns: repeat(7, 132px); overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .rs-media li { height: 58px; padding: 0 10px; } .rs-media img { max-height: 24px; }
   .rs-logos { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .rs-logos li { height: 86px; padding: 16px; }
   .rs-logos img { max-width: 120px; max-height: 36px; }
