@@ -91,6 +91,11 @@
 .rs-gift__act small { font-size: 14px; opacity: .9; }
 
 /* 8. Вопросы */
+.rs-cloudsep { position: relative; z-index: 0; height: 0; pointer-events: none; }
+.rs-cloudsep img { position: absolute; left: 50%; top: -90px; width: min(1400px, 120%); transform: translateX(-50%); opacity: .95; }
+.rs-sec--revs { position: relative; z-index: 1; padding-top: 170px; }
+.rs-faqbox { position: relative; padding: 56px 56px 48px; border-radius: 34px; background: var(--green); }
+.rs-faqbox__obj { position: absolute; right: -10px; top: -150px; width: 170px; transform: rotate(12deg); filter: drop-shadow(0 24px 30px rgba(0,0,0,.2)); animation: rs-sway 6s ease-in-out infinite; }
 .rs-faq { margin-top: 40px; display: grid; gap: 12px; }
 .rs-faq details { padding: 0 28px; border-radius: 22px; background: #fff; }
 .rs-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 76px; font-weight: 600; font-size: 20px; cursor: pointer; list-style: none; }
@@ -148,6 +153,10 @@
   .rs-gift .rs-h2 { font-size: 32px; }
   .rs-gift .rs-btn { width: 100%; justify-content: center; }
   .rs-gift__act { justify-items: stretch; text-align: center; }
+  .rs-faqbox { padding: 28px 14px 18px; border-radius: 26px; }
+  .rs-faqbox__obj { width: 84px; right: 4px; top: -80px; }
+  .rs-sec--revs { padding-top: 110px; }
+  .rs-cloudsep img { width: 160%; top: -20px; }
   .rs-faq details { padding: 0 20px; }
   .rs-faq summary { font-size: 17px; min-height: 66px; }
   .rs-media { grid-template-columns: repeat(9, 132px); overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .rs-media li { height: 58px; padding: 0 10px; } .rs-media img { max-height: 24px; }
@@ -196,18 +205,17 @@
       <figure class="rs-facts__ph"><video src="{{IMG:stage.mp4}}" poster="{{IMG:stage-poster.webp}}" autoplay muted loop playsinline preload="metadata" aria-label="«Бизнес-Рост»: встреча учеников и клиентов Академии PR и Личного бренда со всего мира, полный зал театра оперы и балета"></video><span>«Бизнес-Рост»: встреча учеников и&nbsp;клиентов Академии PR и&nbsp;Личного бренда со&nbsp;всего мира в&nbsp;Башкирском театре оперы и&nbsp;балета</span></figure>
       <div class="rs-facts__grid">
         <div class="rs-fact"><span class="rs-pill rs-pill--r">QOSH</span><p>Автор благотворительного проекта QOSH с&nbsp;журналом ELLE, дизайнером Диной Султановой и&nbsp;фондом «Мархамат». Три коллекции, вся выручка&nbsp;— на&nbsp;благотворительность: более 3&nbsp;млн&nbsp;₽ на&nbsp;лечение детей.</p></div>
-        <div class="rs-fact"><span class="rs-pill rs-pill--r">Эфиры и&nbsp;публикации</span><p>Россия 24, БСТ, Business FM, «Маяк», «Комсомольская правда», Sobaka, «Стольник»&nbsp;— комментирует темы личного бренда, PR и&nbsp;предпринимательства.</p></div>
-        <div class="rs-fact"><span class="rs-pill rs-pill--r">Спикер</span><p>Федеральные и&nbsp;международные конференции: «СберБизнес», ПМЭФ, Ed&nbsp;Global и&nbsp;другие.</p></div>
+        <div class="rs-fact"><span class="rs-pill rs-pill--r">Эфиры и&nbsp;выступления</span><p>Россия 24, БСТ, Business FM, «Маяк», «Комсомольская правда», ELLE, «Стольник», Собака.ru. Спикер «СберБизнеса», ПМЭФ, Ed&nbsp;Global.</p></div>
         <div class="rs-fact"><span class="rs-pill rs-pill--r">«Бизнес-Рост»</span><p>Организатор и&nbsp;главный спикер бизнес-практикума в&nbsp;Башкирском театре оперы и&nbsp;балета: 2&nbsp;дня, 15&nbsp;спикеров из&nbsp;России, СНГ и&nbsp;Европы&nbsp;— клиенты Регины, чьи личные бренды она развивает.</p></div>
         <div class="rs-fact"><span class="rs-pill rs-pill--r">2013&nbsp;— Международные детские игры</span><p>PR-сопровождение VI&nbsp;Зимних Международных детских игр в&nbsp;Уфе под эгидой МОК: 800 детей из&nbsp;59&nbsp;городов и&nbsp;20&nbsp;стран.</p></div>
-        <div class="rs-fact"><span class="rs-pill rs-pill--r">2011&nbsp;— обучение в&nbsp;Англии</span><p>Повышала квалификацию в&nbsp;британском университете социальных технологий Glyndŵr.</p></div>
         <div class="rs-fact rs-fact--fun"><span class="rs-pill rs-pill--k">Фан-факт</span><p>Профессиональная теннисистка</p><img src="{{IMG:racket.webp}}" width="700" height="405" alt="" loading="lazy"></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="rs-sec" aria-labelledby="rs-revs-h">
+<div class="rs-cloudsep" aria-hidden="true"><img src="{{IMG:clouds-a.webp}}" alt=""></div>
+<section class="rs-sec rs-sec--revs" aria-labelledby="rs-revs-h">
   <div class="rs-w rs-revs-wrap" data-revs>
     <h2 class="rs-h2" id="rs-revs-h">Что говорят участники Академии</h2>
     <p class="rs-lead">Скриншоты из&nbsp;соцсетей и&nbsp;закрытых чатов. Нажмите на&nbsp;отзыв, чтобы увеличить</p>
@@ -233,20 +241,18 @@
 
 
 <section class="rs-sec" aria-labelledby="rs-faq-h">
-  <div class="rs-w">
+  <div class="rs-w"><div class="rs-faqbox"><img class="rs-faqbox__obj" src="{{IMG:tray.webp}}" width="863" height="1316" alt="" loading="lazy">
     <h2 class="rs-h2" id="rs-faq-h">Вопросы и&nbsp;ответы</h2>
     <div class="rs-faq">
       <details open><summary>С&nbsp;чего начать, если я&nbsp;впервые в&nbsp;Академии?</summary><p>С&nbsp;карты продвижения&nbsp;— она без оплаты. Если хотите сразу выбрать продукт, оставьте заявку на&nbsp;консультацию: специалист Академии свяжется, назначит время и&nbsp;за&nbsp;5&nbsp;минут подскажет, что подходит вашей задаче. Самый быстрый старт&nbsp;— тест-драйв Делового клуба на&nbsp;30&nbsp;дней.</p></details>
       <details><summary>Чем отличаются клуб, программа и&nbsp;годовое сопровождение?</summary><p>Клуб&nbsp;— окружение и&nbsp;регулярные встречи с&nbsp;экспертами. Программа «От&nbsp;Анонима до&nbsp;Звезды»&nbsp;— пошаговая система построения личного бренда из&nbsp;16 модулей. Годовое сопровождение начинается с&nbsp;этой программы, а&nbsp;дальше&nbsp;— личная работа Регины над стратегией вашего бизнеса в&nbsp;течение года.</p></details>
-      <details><summary>Что такое методика «От&nbsp;Анонима до&nbsp;Звезды»?</summary><p>Авторская система Регины Штягиной: путь от&nbsp;неизвестного специалиста до&nbsp;эксперта, которого рынок узнаёт первым. Через позиционирование, PR, медиа, инфлюенсеров и&nbsp;лидеров мнений.</p></details>
-      <details><summary>Выдаёт ли Академия диплом?</summary><p>Да. По&nbsp;итогам программы «От&nbsp;Анонима до&nbsp;Звезды» и&nbsp;экзамена выдаётся диплом установленного образца. У&nbsp;Академии есть образовательная лицензия.</p></details>
       <details><summary>Сколько времени нужно в&nbsp;неделю?</summary><p>Минимум&nbsp;— 30 минут в&nbsp;день. Дальше всё зависит от&nbsp;результата, которого вы&nbsp;хотите достичь.</p></details>
       <details><summary>Есть ли рассрочка?</summary><p>Да, оплатить участие можно в&nbsp;рассрочку. Условия подскажет специалист Академии на&nbsp;консультации.</p></details>
-      <details><summary>Можно ли оплатить из-за рубежа?</summary><p>Да, оплатить участие можно из-за рубежа.</p></details>
+      <details><summary>Можно ли учиться и&nbsp;оплатить из-за рубежа?</summary><p>Да. Все программы проходят онлайн, оплатить участие можно из-за рубежа. Среди участников&nbsp;— предприниматели из&nbsp;России, СНГ, Европы, США и&nbsp;Дубая.</p></details>
       <details><summary>Что если программа не&nbsp;подойдёт?</summary><p>Возврат&nbsp;— по&nbsp;условиям <a href="https://reginapr.getcourse.ru/oferta_club" target="_blank" rel="noopener" style="border-bottom:1px solid #ccc">договора-оферты</a>.</p></details>
-      <details><summary>Можно ли учиться из&nbsp;другой страны?</summary><p>Да. Программы проходят онлайн, среди участников&nbsp;— предприниматели из&nbsp;России, СНГ, Европы, США и&nbsp;Дубая.</p></details>
       <details><summary>Как попасть в&nbsp;годовое сопровождение?</summary><p>Заполнить анкету на&nbsp;странице сопровождения. После анкеты&nbsp;— собеседование. Набор в&nbsp;группу по&nbsp;заявке, стоимость&nbsp;— после собеседования.</p></details>
     </div>
+  </div>
   </div>
 </section>
 

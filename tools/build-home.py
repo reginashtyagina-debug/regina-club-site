@@ -67,7 +67,7 @@ for c in CASES:
     if c["more"]: inner += '<ul class="rs-case__res">%s</ul>' % li(c["more"])
     if c["proof"]: inner += '<figure class="rs-case__proof"><img src="{{IMG:%s}}" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>' % (c["proof"][0], re.sub(r"&nbsp;"," ",c["proof"][1]), c["proof"][1])
     det = '<details><summary>Развернуть кейс</summary>%s</details>' % inner if inner else ""
-    tags = "".join('<span class="rs-case__tag">%s</span>' % x for x in c["prog"]) + '<span class="rs-case__tag rs-case__tag--o">Участник Делового клуба</span>'
+    tags = '<span class="rs-case__tag">%s</span>' % " → ".join(c["prog"]) + '<span class="rs-case__tag rs-case__tag--o">Деловой клуб</span>'
     was = '<p class="rs-case__was"><b>Было:</b> %s</p>' % c["was"] if c["was"] else ""
     cases_html += ('<article class="rs-case"><div class="rs-case__head"><img src="{{IMG:case-%s.webp}}" width="240" height="240" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p></div></div>'
       '<div class="rs-case__tags">%s</div>'
@@ -77,7 +77,7 @@ G, C, Z = "Годовое сопровождение", "Деловой клуб"
 REVS = [  # (файл, кто, программа, где)
   ("ig-disneymama", "Диляра Хафизова", G, "комментарий в&nbsp;соцсетях"),
   ("tg-malika-result", "Айгуль Малика", G, "личное сообщение"),
-  ("ig-kateryabinina", "@kateryabinina", G, "комментарий в&nbsp;соцсетях"),
+  ("ig-kateryabinina", "Екатерина Рябинина", G, "комментарий в&nbsp;соцсетях"),
   ("ig-olgaramazanova", "Ольга Рамазанова", [Z, C], "комментарий в&nbsp;соцсетях"),
   ("ig-aigulmalika", "Айгуль Малика", G, "комментарий в&nbsp;соцсетях"),
   ("tg-mozhaeva", "Светлана Можаева", [Z, C], "закрытый чат клуба"),
