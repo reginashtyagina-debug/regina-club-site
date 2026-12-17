@@ -578,6 +578,7 @@
   document.querySelectorAll("[data-case-open]").forEach(function (b) { b.addEventListener("click", function () {
     if (!cm || !cm.showModal) return; var a = b.closest(".rs-case").cloneNode(true);
     var body = cm.querySelector("[data-case-body]"); body.innerHTML = ""; body.appendChild(a); cm.showModal(); }); });
+  if (location.hash === "#consult") { var cb = document.querySelector('[data-open="consult"]'); if (cb) setTimeout(function () { cb.click(); }, 400); }
   var zd = document.querySelector("[data-zoom-dlg]");
   if (zd && zd.showModal) document.querySelectorAll("[data-zoom]").forEach(function (b) { b.addEventListener("click", function () { zd.querySelector("img").src = b.querySelector("img").src; zd.showModal(); }); });
   var rv = document.querySelector("[data-revs]"), rb = document.querySelector("[data-revs-btn]");
