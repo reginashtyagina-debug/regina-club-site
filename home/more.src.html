@@ -115,6 +115,11 @@
 .rs-gcform iframe { width: 100% !important; }
 .rs-gcform__ph { display: grid; place-items: center; min-height: 240px; padding: 20px; border: 2px dashed #ddd; border-radius: 18px; color: #888; text-align: center; font-size: 15px; }
 .rs-gcform:has(iframe) .rs-gcform__ph { display: none; }
+.rs-final { margin-top: 110px; padding: 64px 56px; border-radius: 34px; background: var(--red); color: #fff; text-align: center; }
+.rs-final p { margin: 16px auto 0; max-width: 620px; font-size: 19px; line-height: 1.45; }
+.rs-final__btns { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.rs .rs-final .rs-btn { border: 0; cursor: pointer; font-family: var(--f); min-width: 0; }
+@media (max-width: 900px) { .rs-final { margin-top: 70px; padding: 40px 20px; } .rs-final p { font-size: 16px; } .rs-final__btns .rs-btn { width: 100%; justify-content: center; } }
 /* 8. Вопросы */
 .rs-cloudsep { position: relative; z-index: 0; height: 0; pointer-events: none; }
 .rs-cloudsep img { position: absolute; left: 50%; top: -90px; width: min(1400px, 120%); transform: translateX(-50%); opacity: .95; }
@@ -285,6 +290,13 @@
 </section>
 
 
+<div class="rs-w">
+  <section class="rs-final" aria-labelledby="rs-final-h">
+    <h2 class="rs-h2" id="rs-final-h">Превратите репутацию в&nbsp;доход</h2>
+    <p>Выберите программу или начните с&nbsp;консультации&nbsp;— подскажем, с&nbsp;чего начать именно вам.</p>
+    <div class="rs-final__btns"><a class="rs-btn rs-btn--w" href="#rs-programs"><i aria-hidden="true" style="background:var(--red);color:#fff">↗</i>Выбрать программу</a><button type="button" class="rs-btn rs-btn--k" data-open="consult">Консультация 5&nbsp;минут</button></div>
+  </section>
+</div>
 <section class="rs-end" id="rs-contacts" aria-labelledby="rs-ct-h">
   <div class="rs-w">
     <h2 class="rs-h2" id="rs-ct-h">Контакты</h2>
