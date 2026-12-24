@@ -33,10 +33,10 @@
 .rs-clouds-b { position: absolute; z-index: 1; left: -8%; bottom: -120px; width: 760px; opacity: .9; }
 .rs-apple { position: absolute; z-index: 3; left: 50%; bottom: -60px; width: 860px; transform: translateX(-60%); }
 .rs-cta { position: absolute; z-index: 4; left: 40px; top: 360px; display: flex; flex-wrap: wrap; gap: 12px; }
-.rs-plate { position: absolute; z-index: 4; right: 40px; top: 500px; width: 420px; min-height: 150px; padding: 24px 150px 24px 26px; border-radius: 26px; background: var(--green); color: #fff; }
+.rs-plate { position: absolute; z-index: 4; right: 40px; top: 470px; width: 480px; min-height: 180px; padding: 26px 200px 26px 28px; border-radius: 26px; background: var(--green); color: #fff; }
 .rs-plate h1 { font-weight: 700; font-size: 24px; line-height: 1.1; text-transform: uppercase; }
 .rs-plate p { margin-top: 10px; font-weight: 500; font-size: 15px; line-height: 1.35; }
-.rs-plate img { position: absolute; right: 8px; bottom: 0; width: 140px; }
+.rs-plate img { position: absolute; right: 6px; bottom: 0; width: 196px; }
 
 /* 2. Цифры */
 .rs-nums { position: relative; z-index: 7; margin-top: -70px; }
@@ -76,10 +76,12 @@
 .rs-step::after { content: "↗"; position: absolute; top: 16px; right: 20px; font-weight: 700; font-size: 26px; }
 .rs-step span { font-weight: 700; font-size: 22px; line-height: 1.1; text-transform: uppercase; }
 .rs-step i { margin-top: 4px; font-style: normal; font-size: 15px; opacity: .9; }
-.rs-consult { margin-top: 14px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; padding: 26px 30px; border-radius: 24px; background: #000; color: #fff; }
-.rs-consult__ph { text-align: center; }
-.rs-consult__ph img { width: 96px; height: 96px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; }
-.rs-consult__ph figcaption { margin-top: 6px; font-size: 13px; opacity: .8; }
+.rs-consult { margin-top: 14px; display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 28px; padding: 26px 30px; border-radius: 24px; background: #000; color: #fff; }
+.rs-consult__ph { align-self: center; display: grid; justify-items: center; gap: 10px; text-align: center; }
+.rs-consult__ph img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; }
+.rs-consult__ph figcaption { display: grid; gap: 2px; line-height: 1.2; }
+.rs-consult__ph figcaption span { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.rs-consult__ph figcaption b { font-size: 16px; font-weight: 600; }
 .rs-consult h3 { margin-top: 12px; font-weight: 700; font-size: 26px; text-transform: uppercase; }
 .rs-consult ul { margin-top: 10px; display: grid; gap: 4px; }
 .rs-consult li { position: relative; padding-left: 18px; font-size: 16px; line-height: 1.4; }
@@ -90,7 +92,8 @@
   .rs-step { padding: 12px 10px; border-radius: 16px; } .rs-step--1 { height: 130px; } .rs-step--2 { height: 165px; } .rs-step--3 { height: 200px; }
   .rs-step b { top: 10px; left: 10px; width: 30px; height: 30px; font-size: 15px; } .rs-step::after { top: 8px; right: 10px; font-size: 18px; }
   .rs-step span { font-size: 13px; } .rs-step i { font-size: 11px; line-height: 1.25; }
-  .rs-consult { grid-template-columns: auto 1fr; gap: 16px; padding: 22px 18px; }
+  .rs-consult { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 22px 18px; }
+  .rs-consult__ph { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 14px; text-align: left; }
   .rs-consult .rs-btn { grid-column: 1 / -1; justify-content: center; }
   .rs-consult__ph img { width: 72px; height: 72px; } .rs-consult h3 { font-size: 20px; }
 }
@@ -116,9 +119,9 @@
   .rs-nav a { padding: 9px 14px; font-size: 12px; }
   .rs-logo { position: relative; left: 0; top: 0; width: 100%; transform: none; }
   .rs-cta { position: relative; left: 0; top: 0; margin-top: 22px; flex-direction: column; align-items: flex-start; }
-  .rs-plate { position: relative; right: 0; top: 0; width: auto; margin-top: 22px; padding: 20px 130px 20px 20px; }
+  .rs-plate { position: relative; right: 0; top: 0; width: auto; margin-top: 22px; padding: 20px 150px 20px 20px; }
   .rs-plate h1 { font-size: 22px; }
-  .rs-plate img { width: 120px; }
+  .rs-plate img { width: 150px; }
   .rs-scene { position: relative; height: 250px; margin: 0 -16px; }
   .rs-apple { width: 420px; bottom: -30px; transform: translateX(-50%); }
   .rs-clouds-a { top: 150px; width: 640px; transform: translateX(-50%); }
@@ -152,7 +155,7 @@
     <div class="rs-plate">
       <h1>Превратите репутацию в&nbsp;доход</h1>
       <p>Личный бренд, который выводит вас в&nbsp;лидеры рынка. По&nbsp;авторской методике Регины&nbsp;Штягиной «От&nbsp;Анонима до&nbsp;Звезды»</p>
-      <img src="{{IMG:regina-plate.webp}}" width="600" height="924" alt="Регина Штягина">
+      <img src="{{IMG:regina-plate.webp}}" width="760" height="1170" alt="Регина Штягина">
     </div>
     <div class="rs-scene">
       <img class="rs-clouds-a" src="{{IMG:clouds-a.webp}}" width="1377" height="768" alt="">
@@ -226,11 +229,11 @@
         <a class="rs-step rs-step--3" href="https://reginashtyagina.ru/legenda"><b>3</b><span>Личная стратегия</span><i>Годовое сопровождение</i></a>
       </div>
       <div class="rs-consult">
-        <figure class="rs-consult__ph"><img src="{{IMG:solo.webp}}" width="240" height="240" alt="Юлия Соло" loading="lazy"><figcaption>Юлия Соло</figcaption></figure>
+        <figure class="rs-consult__ph"><img src="{{IMG:solo.webp}}" width="240" height="240" alt="Юлия Соло" loading="lazy"><figcaption><span>Ваш куратор</span><b>Юлия Соло</b></figcaption></figure>
         <div class="rs-consult__txt">
           <span class="rs-pill rs-pill--r">Консультация 5&nbsp;минут</span>
           <h3>Не&nbsp;знаете, с&nbsp;чего начать?</h3>
-          <ul><li>Разберём вашу задачу</li><li>Подскажем формат: клуб, «От&nbsp;Анонима до&nbsp;Звезды» или годовое</li><li>Расскажем об&nbsp;условиях и&nbsp;рассрочке</li></ul>
+          <ul><li>Разберём вашу задачу</li><li>Подскажем формат: клуб, «От&nbsp;Анонима до&nbsp;Звезды» или годовое сопровождение</li><li>Расскажем об&nbsp;условиях и&nbsp;рассрочке</li></ul>
         </div>
         <button type="button" class="rs-btn rs-btn--w" data-open="consult"><i aria-hidden="true" style="background:var(--red);color:#fff">↗</i>Записаться на&nbsp;консультацию</button>
       </div>
