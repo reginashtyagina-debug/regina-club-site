@@ -47,7 +47,8 @@
 .rs-fact { padding: 22px; border-radius: 22px; background: #fff; }
 .rs-fact .rs-pill { height: 30px; font-size: 12px; }
 .rs-fact p { margin-top: 12px; font-weight: 500; font-size: 16px; line-height: 1.4; }
-.rs-fact--fun { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr 140px; align-items: center; gap: 18px; padding: 16px 22px; }
+.rs-fact--fun { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; padding: 16px 22px; }
+.rs-fact--fun:has(img) { grid-template-columns: auto 1fr 140px; }
 .rs-fact--fun p { margin: 0; font-weight: 600; font-size: 18px; }
 .rs-fact--fun img { width: 140px; transform: rotate(-12deg); }
 
@@ -161,7 +162,7 @@
   .rs-facts__ph { height: 560px; }
   .rs-facts__grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
   .rs-fact .rs-pill { white-space: normal; height: auto; min-height: 30px; padding: 6px 14px; }
-  .rs-fact--fun { grid-template-columns: auto 1fr 90px; }
+  .rs-fact--fun { grid-template-columns: minmax(0,1fr); } .rs-fact--fun > .rs-pill { justify-self: start; } .rs-fact--fun:has(img) { grid-template-columns: auto 1fr 90px; }
   .rs-fact--fun img { width: 90px; }
   .rs-revs { grid-template-columns: 1fr; gap: 14px; }
   .rs-diploma { margin-top: 70px; grid-template-columns: 1fr; padding: 28px 22px; }
@@ -227,10 +228,11 @@
     <div class="rs-facts">
       <figure class="rs-facts__ph"><video src="{{IMG:stage.mp4}}" poster="{{IMG:stage-poster.webp}}" autoplay muted loop playsinline preload="metadata" aria-label="«Бизнес-Рост»: встреча учеников и клиентов Академии PR и Личного бренда со всего мира, полный зал театра оперы и балета"></video><span>«Бизнес-Рост»: встреча учеников и&nbsp;клиентов Академии PR и&nbsp;Личного бренда со&nbsp;всего мира в&nbsp;Башкирском театре оперы и&nbsp;балета</span></figure>
       <div class="rs-facts__grid">
-        <div class="rs-fact"><span class="rs-pill rs-pill--r">QOSH</span><p>Автор благотворительного проекта QOSH с&nbsp;журналом ELLE, дизайнером Диной Султановой и&nbsp;фондом «Мархамат». Три коллекции, вся выручка&nbsp;— на&nbsp;благотворительность: более 3&nbsp;млн&nbsp;₽ на&nbsp;лечение детей.</p></div>
-        <div class="rs-fact"><span class="rs-pill rs-pill--r">Эфиры и&nbsp;выступления</span><p>Россия 24, БСТ, Business FM, «Маяк», «Комсомольская правда», ELLE, «Стольник», Собака.ru. Спикер «СберБизнеса», ПМЭФ, Ed&nbsp;Global.</p></div>
-        <div class="rs-fact"><span class="rs-pill rs-pill--r">«Бизнес-Рост»</span><p>Организатор и&nbsp;главный спикер бизнес-практикума в&nbsp;Башкирском театре оперы и&nbsp;балета: 2&nbsp;дня, 15&nbsp;спикеров из&nbsp;России, СНГ и&nbsp;Европы&nbsp;— клиенты Регины, чьи личные бренды она развивает.</p></div>
+        <div class="rs-fact"><span class="rs-pill rs-pill--r">Наставник первых лиц</span><p>Продвигает предпринимателей из&nbsp;списка Forbes и&nbsp;первых лиц компаний. Участница закрытого клуба Ed&nbsp;Global&nbsp;— предпринимателей с&nbsp;оборотом от&nbsp;60&nbsp;млн&nbsp;₽ в&nbsp;год.</p></div>
+        <div class="rs-fact"><span class="rs-pill rs-pill--r">Спикер федерального уровня</span><p>Участница ПМЭФ&nbsp;2024. Спикер «СберБизнеса» и&nbsp;федеральных конференций о&nbsp;предпринимательстве и&nbsp;личном бренде.</p></div>
+        <div class="rs-fact"><span class="rs-pill rs-pill--r">«Бизнес-Рост»</span><p>Организатор и&nbsp;спикер бизнес-практикума в&nbsp;Башкирском театре оперы и&nbsp;балета. Среди спикеров&nbsp;— Алиса Кулоби Тестина, Глеб Архангельский и&nbsp;другие эксперты с&nbsp;международными достижениями.</p></div>
         <div class="rs-fact"><span class="rs-pill rs-pill--r">2013&nbsp;— Международные детские игры</span><p>PR-сопровождение VI&nbsp;Зимних Международных детских игр в&nbsp;Уфе под эгидой МОК: 800 детей из&nbsp;59&nbsp;городов и&nbsp;20&nbsp;стран.</p></div>
+        <div class="rs-fact rs-fact--fun"><span class="rs-pill rs-pill--k">Благотворительность</span><p>Автор проекта QOSH с&nbsp;ELLE и&nbsp;фондом «Мархамат»: более 3&nbsp;млн&nbsp;₽ на&nbsp;лечение детей</p></div>
         <div class="rs-fact rs-fact--fun"><span class="rs-pill rs-pill--k">Фан-факт</span><p>Профессиональная теннисистка</p><img src="{{IMG:racket.webp}}" width="700" height="405" alt="" loading="lazy"></div>
       </div>
     </div>
