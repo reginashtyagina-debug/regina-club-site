@@ -21,7 +21,7 @@
 .rs .rs-btn:hover { transform: translateY(-2px); }
 .rs .rs-btn--w { background: #fff; color: var(--red); min-width: 300px; }
 .rs .rs-btn--r { background: var(--red); color: #fff; }
-.rs .rs-btn i { display: grid; place-items: center; width: 38px; height: 38px; margin-left: -18px; border-radius: 50%; background: #fff; color: var(--red); font-style: normal; font-size: 18px; }
+.rs .rs-btn i { display: grid; place-items: center; width: 38px; height: 38px; margin-left: -18px; border-radius: 50%; background: #fff; color: var(--red); font-style: normal; font-size: 18px; flex: none; }
 
 /* 1. Первый экран */
 .rs-hero { position: relative; height: 900px; background: linear-gradient(180deg, var(--sky2) 0%, var(--sky) 55%, var(--sky) 100%); }
@@ -100,7 +100,7 @@
 .rs-step i { margin-top: 6px; font-style: normal; font-weight: 500; font-size: 17px; }
 .rs-consult { margin-top: 14px; display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 32px; padding: 30px; border-radius: 30px; background: #fff; color: #000; }
 .rs-consult__ph { align-self: center; display: grid; justify-items: center; gap: 10px; text-align: center; }
-.rs-consult__ph img { width: 128px; height: 150px; border-radius: 22px; object-fit: cover; object-position: center 30%; }
+.rs-consult__ph img { width: 130px; height: 130px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: center; }
 .rs-consult__ph figcaption { display: grid; gap: 2px; line-height: 1.2; }
 .rs-consult__ph figcaption span { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #666; }
 .rs-consult__ph figcaption b { font-size: 16px; font-weight: 600; }
@@ -119,7 +119,7 @@
   .rs-consult { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 22px 18px; }
   .rs-consult__ph { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 14px; text-align: left; }
   .rs-consult .rs-btn { grid-column: 1 / -1; justify-content: center; }
-  .rs-consult__ph img { width: 84px; height: 98px; border-radius: 18px; } .rs-consult h3 { font-size: 20px; }
+  .rs-consult__ph img { width: 84px; height: 84px; } .rs-consult h3 { font-size: 20px; }
 }
 
 /* Липкое меню после первого экрана */
