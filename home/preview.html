@@ -40,10 +40,10 @@
 .rs-clouds-a { position: absolute; z-index: 1; left: 50%; top: 430px; width: 1250px; transform: translateX(-50%); }
 .rs-clouds-b { position: absolute; z-index: 1; left: -8%; bottom: -120px; width: 760px; opacity: .9; }
 .rs-apple { position: absolute; z-index: 3; left: calc(50% - 855px); bottom: -60px; width: 980px; }
-.rs-cta { position: absolute; z-index: 8; left: max(40px, calc(50% - 580px)); top: 378px; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; padding: 10px 26px 10px 10px; border-radius: 44px; background: #fff; }
+.rs-cta { position: absolute; z-index: 8; left: max(40px, calc(50% - 580px)); top: 385px; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; }
 .rs .rs-cta .rs-btn { height: 62px; padding: 0 30px; font-size: 16px; }
-.rs .rs-cta .rs-btn--w { background: var(--grey); color: #000; }
-.rs-for { width: 290px; margin-left: 12px; font-weight: 600; font-size: 16px; line-height: 1.3; color: #000; }
+.rs .rs-cta .rs-btn--w { background: #fff; color: #000; }
+.rs-for { width: 290px; margin-left: 14px; font-weight: 600; font-size: 17px; line-height: 1.3; color: #fff; }
 .rs-plate { position: absolute; z-index: 4; right: max(40px, calc(50% - 580px)); top: 500px; width: 480px; min-height: 236px; padding: 28px 196px 28px 28px; border-radius: 26px; background: var(--green); color: #fff; }
 .rs-plate h1 { font-weight: 700; font-size: 24px; line-height: 1.1; text-transform: uppercase; }
 .rs-plate p { margin-top: 10px; font-weight: 500; font-size: 15px; line-height: 1.35; }
@@ -67,13 +67,15 @@
 .rs-sec { position: relative; }
 .rs-sec > .rs-w { position: relative; z-index: 1; }
 .rs-deco { position: absolute; z-index: 0; pointer-events: none; max-width: none; }
-.rs-deco--cl1 { left: -260px; top: 40px; width: 620px; }
-.rs-deco--gold { right: -70px; bottom: 260px; width: 300px; transform: rotate(-10deg); }
+.rs-deco--cl1 { left: -330px; top: 120px; width: 700px; }
+.rs-deco--gold { right: -260px; top: 900px; width: 620px; }
+.rs-deco--cl4 { left: -300px; top: 40px; width: 760px; }
+.rs-deco--pet2 { right: -260px; bottom: 120px; width: 560px; }
 .rs-deco--pet { right: -230px; top: -150px; width: 520px; }
 .rs-deco--cl2 { left: -200px; bottom: -60px; width: 560px; }
-.rs-deco--comp { right: -90px; top: -30px; width: 280px; transform: rotate(14deg); }
+.rs-deco--comp { display: none; }
 .rs-deco--cl3 { right: -240px; top: 70px; width: 640px; }
-@media (max-width: 900px) { .rs-deco--cl1 { width: 360px; left: -180px; top: 20px; } .rs-deco--gold { width: 150px; right: -40px; bottom: auto; top: 40px; } .rs-deco--pet { width: 300px; right: -120px; } .rs-deco--cl2, .rs-deco--cl3 { width: 340px; } .rs-deco--comp { width: 130px; right: -30px; top: -10px; } }
+@media (max-width: 900px) { .rs-deco--cl1 { width: 360px; left: -180px; top: 20px; } .rs-deco--gold { width: 320px; right: -200px; top: 700px; } .rs-deco--cl4 { width: 420px; left: -220px; } .rs-deco--pet2 { width: 300px; right: -150px; } .rs-deco--pet { width: 300px; right: -120px; } .rs-deco--cl2, .rs-deco--cl3 { width: 340px; } .rs-deco--comp { width: 130px; right: -30px; top: -10px; } }
 .rs-sec { padding: 110px 0 0; }
 .rs-progs { margin-top: 44px; display: grid; gap: 24px; }
 .rs-prog { position: relative; display: grid; grid-template-columns: 1fr 320px; align-items: center; gap: 40px; min-height: 340px; padding: 44px; border-radius: 30px; color: #fff; overflow: visible; }
@@ -86,17 +88,19 @@
 .rs-prog .rs-btn { margin-top: 28px; }
 .rs-prog .rs-btn--w { min-width: 0; }
 .rs-prog p b { font-weight: 700; }
-.rs-prog__obj { position: relative; justify-self: center; width: 280px; height: 280px; object-fit: contain; animation: rs-sway 6s ease-in-out infinite; }
-.rs-prog__obj--phone { transform: rotate(-28deg); animation: none; }
-.rs-prog__obj--mic { width: 330px; height: 330px; }
+.rs-prog__obj { position: absolute; z-index: 2; right: 30px; top: -70px; width: 320px; height: 320px; max-width: none; object-fit: contain; animation: rs-sway 6s ease-in-out infinite; }
+.rs-prog__obj--phone { top: -50px; width: 270px; height: 270px; transform: rotate(-28deg); animation: none; }
+.rs-prog__obj--mic { right: -50px; top: 10px; width: 360px; height: 360px; }
+.rs-progs { gap: 40px; margin-top: 90px; }
 @keyframes rs-sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
-.rs-pquote { margin-top: 14px; display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 20px; padding: 18px 26px; border-radius: 24px; background: #fff; }
-.rs-pquote img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
-.rs-pquote blockquote { margin: 0; font-weight: 500; font-size: 18px; line-height: 1.4; font-style: italic; }
-.rs-pquote figcaption { display: grid; gap: 2px; text-align: right; font-size: 13px; color: #666; }
-.rs-pquote figcaption b { font-size: 15px; color: #000; }
+.rs-pquote { margin-top: 44px; display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 22px; padding: 0 8px; color: #fff; }
+.rs-pquote img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; }
+.rs-pquote blockquote { margin: 0; font-weight: 500; font-size: 21px; line-height: 1.4; font-style: italic; }
+.rs-pquote figcaption { display: grid; gap: 2px; text-align: right; font-size: 13px; color: #fff; }
+.rs-pquote figcaption b { font-size: 16px; color: #fff; }
 @media (max-width: 900px) { .rs-pquote { grid-template-columns: 56px 1fr; padding: 18px; gap: 14px; } .rs-pquote img { width: 56px; height: 56px; } .rs-pquote blockquote { font-size: 16px; } .rs-pquote figcaption { grid-column: 1 / -1; text-align: left; } .rs-for { width: auto; margin: 6px 0 0; font-size: 16px; } }
-.rs-steps { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; padding: 24px; border-radius: 30px; background: #fff; }
+.rs-path { margin-top: 36px; padding: 24px; border-radius: 30px; background: #fff; }
+.rs-steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
 .rs .rs-step { color: #fff; }
 .rs-step { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 200px; padding: 26px 28px; border-radius: 22px; color: #fff; transition: transform .2s; }
 .rs-step:hover { transform: translateY(-4px); }
@@ -105,7 +109,7 @@
 .rs-step::after { content: "↗"; position: absolute; top: 24px; right: 28px; font-weight: 700; font-size: 26px; }
 .rs-step span { font-weight: 700; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
 .rs-step i { margin-top: 6px; font-style: normal; font-weight: 500; font-size: 17px; }
-.rs-consult { margin-top: 14px; display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 32px; padding: 30px; border-radius: 30px; background: #fff; color: #000; }
+.rs-consult { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 32px; margin-top: 24px; padding: 24px 6px 6px; border-top: 1px solid #eee; color: #000; }
 .rs-consult__ph { align-self: center; display: grid; justify-items: center; gap: 10px; text-align: center; }
 .rs-consult__ph img { width: 130px; height: 130px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: center; }
 .rs-consult__ph figcaption { display: grid; gap: 2px; line-height: 1.2; }
@@ -119,11 +123,12 @@
 .rs .rs-consult .rs-btn--w { background: var(--red); color: #fff; }
 .rs .rs-consult .rs-btn--w i { background: #fff !important; color: var(--red) !important; }
 @media (max-width: 900px) {
-  .rs-steps { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 12px; border-radius: 24px; }
+  .rs-path { padding: 12px; border-radius: 24px; }
+  .rs-steps { grid-template-columns: minmax(0,1fr); gap: 10px; }
   .rs-step { min-height: 150px; padding: 20px 22px; }
   .rs-step b { top: 18px; left: 22px; width: 36px; height: 36px; font-size: 17px; } .rs-step::after { top: 16px; right: 22px; font-size: 22px; }
   .rs-step span { font-size: 22px; } .rs-step i { font-size: 15px; }
-  .rs-consult { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 22px 18px; }
+  .rs-consult { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 20px 8px 8px; }
   .rs-consult__ph { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 14px; text-align: left; }
   .rs-consult .rs-btn { grid-column: 1 / -1; justify-content: center; padding: 0 20px 0 34px; }
   .rs-consult__ph img { width: 84px; height: 84px; } .rs-consult h3 { font-size: 20px; }
@@ -150,9 +155,9 @@
   .rs-nav { left: 16px; right: 16px; top: 14px; justify-content: space-between; }
   .rs-nav a { padding: 9px 14px; font-size: 12px; }
   .rs-logo { position: relative; left: 50%; top: 0; width: calc(100% + 56px); transform: translateX(-50%); }
-  .rs-cta { position: relative; left: 0; top: 0; margin-top: 22px; flex-direction: column; align-items: stretch; padding: 10px; border-radius: 28px; }
+  .rs-cta { position: relative; left: 0; top: 0; margin-top: 22px; flex-direction: column; align-items: stretch; gap: 10px; }
   .rs .rs-cta .rs-btn { height: 56px; justify-content: flex-start; font-size: 14px; padding: 0 22px; }
-  .rs-for { margin: 4px 10px 6px; width: auto; }
+  .rs-for { margin: 4px 4px 0; width: auto; font-size: 16px; }
   .rs-plate { position: relative; right: 0; top: 0; width: auto; margin-top: 22px; padding: 20px 150px 20px 20px; }
   .rs-plate h1 { font-size: 22px; }
   .rs-plate img { width: 150px; }
@@ -174,7 +179,7 @@
   .rs-prog h3 { font-size: 26px; }
   .rs-prog p { font-size: 16px; }
   .rs-prog .rs-btn--w { min-width: 0; width: 100%; }
-  .rs-prog__obj { position: absolute; right: -6px; top: -34px; width: 100px; height: 100px; }
+  .rs-prog__obj { right: -10px; top: -50px; width: 120px; height: 120px; } .rs-prog__obj--mic { right: -20px; top: -40px; width: 130px; height: 130px; } .rs-progs { gap: 34px; margin-top: 60px; }
   .rs-prog h3 { padding-right: 56px; }
 }
 </style>
@@ -219,7 +224,7 @@
 </section>
 
   <section class="rs-sec" id="rs-programs" aria-labelledby="rs-programs-h">
-    <img class="rs-deco rs-deco--cl1" src="assets/clouds-c.webp" alt="" loading="lazy"><img class="rs-deco rs-deco--gold" src="assets/gold.webp" alt="" loading="lazy">
+    <img class="rs-deco rs-deco--cl1" src="assets/clouds-c.webp" alt="" loading="lazy"><img class="rs-deco rs-deco--gold" src="assets/clouds-b.webp" alt="" loading="lazy">
     <div class="rs-w">
       <h2 class="rs-h2" id="rs-programs-h">Программы Академии</h2>
       <div class="rs-progs">
@@ -258,6 +263,7 @@
         </article>
       </div>
       <figure class="rs-pquote"><img src="assets/case-khafizova.webp" width="240" height="240" alt="Диляра Хафизова" loading="lazy"><blockquote>«Меня Дисней начал приглашать на&nbsp;специальные круизы и&nbsp;именно запрашивать мою кандидатуру. Ездить в&nbsp;такие круизы было моей мечтой»</blockquote><figcaption><b>Диляра Хафизова</b><span>«От&nbsp;Анонима до&nbsp;Звезды» → годовое сопровождение</span></figcaption></figure>
+      <div class="rs-path">
       <div class="rs-steps" aria-label="Путь в Академии">
         <a class="rs-step rs-step--1" href="https://reginashtyagina.ru/club"><b>1</b><span>Окружение</span><i>Деловой клуб</i></a>
         <a class="rs-step rs-step--2" href="https://reginashtyagina.ru/zvezda"><b>2</b><span>Система</span><i>«От&nbsp;Анонима до&nbsp;Звезды»</i></a>
@@ -272,6 +278,7 @@
         </div>
         <button type="button" class="rs-btn rs-btn--w" data-open="consult"><i aria-hidden="true" style="background:var(--red);color:#fff">↗</i>Записаться на&nbsp;консультацию</button>
       </div>
+      </div>
     </div>
   </section>
 
@@ -282,7 +289,7 @@
 .rs-cases__nav button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--red); color: #fff; font: 700 22px/1 var(--f); cursor: pointer; }
 .rs-cases__nav button:disabled { background: #fff; color: var(--red); cursor: default; }
 .rs-cases__count { min-width: 64px; text-align: center; font-weight: 700; font-size: 18px; color: #fff; }
-.rs-cases__track { margin-top: 36px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; align-items: stretch; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
+.rs-cases__track { margin-top: 36px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3.25); gap: 24px; align-items: stretch; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
 .rs-cases__track::-webkit-scrollbar { display: none; }
 .rs-case { scroll-snap-align: start; display: flex; flex-direction: column; padding: 26px; border-radius: 26px; background: var(--red); color: #fff; }
 .rs-case__head { min-height: 96px; display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: start; }
@@ -317,7 +324,22 @@
 .rs-case__acc { margin-top: 0; padding-top: 14px; font-weight: 600; font-size: 14px; color: #777; }
 .rs-cases__cta { margin-top: 30px; text-align: center; }
 
-/* 5. Факты */
+/* 5. Факты: круглое фото и факты вокруг, как у Дарьи */
+.rs-h2--c { text-align: center; }
+.rs-orbit { position: relative; margin-top: 48px; }
+.rs-orbit__ph { position: absolute; left: 50%; top: 50%; width: 400px; transform: translate(-50%, -50%); }
+.rs-orbit__facts { display: grid; grid-template-columns: 1fr 440px 1fr; grid-auto-rows: auto; gap: 18px 0; }
+.rs-orbit__facts .rs-fact:nth-child(-n+3) { grid-column: 1; }
+.rs-orbit__facts .rs-fact:nth-child(n+4) { grid-column: 3; }
+.rs-orbit__facts .rs-fact:nth-child(1), .rs-orbit__facts .rs-fact:nth-child(4) { grid-row: 1; }
+.rs-orbit__facts .rs-fact:nth-child(2), .rs-orbit__facts .rs-fact:nth-child(5) { grid-row: 2; }
+.rs-orbit__facts .rs-fact:nth-child(3), .rs-orbit__facts .rs-fact:nth-child(6) { grid-row: 3; }
+.rs-orbit__facts .rs-fact:nth-child(2) { margin-right: -40px; } .rs-orbit__facts .rs-fact:nth-child(5) { margin-left: -40px; }
+.rs-orbit__facts .rs-fact { position: relative; z-index: 1; align-self: center; padding: 20px 22px; }
+.rs-orbit__facts .rs-fact p { font-size: 15px; }
+.rs-stage { margin-top: 40px; display: grid; grid-template-columns: 420px 1fr; align-items: center; gap: 40px; padding: 24px; border-radius: 30px; background: #fff; }
+.rs-stage video { display: block; width: 100%; aspect-ratio: 720 / 740; object-fit: cover; border-radius: 22px; }
+.rs-stage figcaption { font-weight: 700; font-size: 30px; line-height: 1.2; text-transform: uppercase; }
 .rs-facts { display: grid; grid-template-columns: 500px 1fr; gap: 24px; margin-top: 40px; }
 .rs-facts__ph { position: relative; border-radius: 30px; overflow: hidden; background: var(--sky); min-height: 100%; }
 .rs-facts__ph img, .rs-facts__ph video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
@@ -350,12 +372,12 @@
 .rs-revs__btn button { border: 0; cursor: pointer; font-family: var(--f); }
 
 /* 7. Диплом */
-.rs-diploma { position: relative; margin-top: 110px; display: grid; grid-template-columns: 1fr 420px; align-items: center; gap: 60px; padding: 56px; border-radius: 30px; background: #fff; }
+.rs-diploma { position: relative; margin-top: 190px; display: grid; grid-template-columns: 1fr 420px; align-items: center; gap: 60px; padding: 56px; border-radius: 30px; background: #fff; }
 .rs-diploma .rs-h2 { color: #000; }
 .rs-diploma p { margin-top: 16px; font-weight: 500; font-size: 19px; line-height: 1.45; color: #000; max-width: 560px; }
 .rs-diploma .rs-btn { margin-top: 26px; border: 0; cursor: pointer; font-family: var(--f); }
 .rs-diploma__doc { position: relative; display: grid; justify-items: center; padding: 0; border: 0; background: none; cursor: zoom-in; font-family: var(--f); }
-.rs-diploma__doc img { width: 340px; margin: -120px 0 -40px; transform: rotate(-6deg); transition: transform .3s; }
+.rs-diploma__doc img { width: 420px; max-width: none; margin: -190px 0 -50px; transform: rotate(-8deg); transition: transform .3s; }
 .rs-diploma__doc:hover img { transform: rotate(-2deg) scale(1.02); }
 .rs .rs-diploma__doc .rs-btn { position: relative; margin-top: 0; }
 .rs-diploma p + p { margin-top: 10px; }
@@ -448,6 +470,13 @@
   .rs-cases__top { flex-direction: column; align-items: flex-start; }
   .rs-cases__track { grid-auto-columns: 86%; gap: 14px; }
   .rs-case__num { font-size: 46px; height: 48px; } .rs-case__num i { font-size: 24px; }
+  .rs-orbit { margin-top: 28px; }
+  .rs-orbit__ph { position: relative; left: auto; top: auto; transform: none; width: 280px; margin: 0 auto; }
+  .rs-orbit__facts { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 12px; margin: -20px -16px 0; padding: 0 16px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .rs-orbit__facts .rs-fact { grid-column: auto !important; grid-row: auto !important; margin: 0 !important; scroll-snap-align: start; align-self: stretch; }
+  .rs-stage { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 14px; }
+  .rs-stage figcaption { font-size: 18px; padding: 0 6px 6px; }
+  .rs-diploma__doc img { width: 280px; margin: -80px 0 -30px; }
   .rs-facts { grid-template-columns: minmax(0,1fr); }
   .rs-facts > *, .rs-facts__grid > * { min-width: 0; }
   .rs-facts__ph { height: auto; aspect-ratio: 720 / 740; }
@@ -520,21 +549,15 @@
   </section>
 </div>
 
-<section class="rs-sec" aria-labelledby="rs-facts-h">
-  <img class="rs-deco rs-deco--comp" src="assets/compass.webp" alt="" loading="lazy">
+<section class="rs-sec rs-sec--facts" aria-labelledby="rs-facts-h">
+  <img class="rs-deco rs-deco--cl4" src="assets/clouds-a.webp" alt="" loading="lazy"><img class="rs-deco rs-deco--pet2" src="assets/petals.webp" alt="" loading="lazy">
   <div class="rs-w">
-    <h2 class="rs-h2" id="rs-facts-h">Факты о&nbsp;Регине</h2>
-    <div class="rs-facts">
-      <figure class="rs-facts__ph"><video src="assets/stage2.mp4" poster="assets/stage-poster2.webp" autoplay muted loop playsinline preload="metadata" aria-label="«Бизнес-Рост»: встреча учеников и клиентов Академии PR и Личного бренда со всего мира, полный зал театра оперы и балета"></video><span>«Бизнес-Рост»: встреча учеников и&nbsp;клиентов Академии PR и&nbsp;Личного бренда со&nbsp;всего мира в&nbsp;Башкирском театре оперы и&nbsp;балета</span></figure>
-      <div class="rs-facts__grid">
-        <div class="rs-fact"><span class="rs-pill rs-pill--r">Наставник первых лиц</span><p>Продвигает предпринимателей из&nbsp;списка Forbes и&nbsp;первых лиц компаний. Участница закрытого клуба Ed&nbsp;Global&nbsp;— предпринимателей с&nbsp;оборотом от&nbsp;60&nbsp;млн&nbsp;₽ в&nbsp;год.</p></div>
-        <div class="rs-fact"><span class="rs-pill rs-pill--r">Спикер федерального уровня</span><p>Участница ПМЭФ&nbsp;2024. Спикер «СберБизнеса» и&nbsp;федеральных конференций о&nbsp;предпринимательстве и&nbsp;личном бренде.</p></div>
-        <div class="rs-fact"><span class="rs-pill rs-pill--r">«Бизнес-Рост»</span><p>Организатор и&nbsp;спикер бизнес-практикума в&nbsp;Башкирском театре оперы и&nbsp;балета. Мастер-классы провели эксперты из&nbsp;Москвы и&nbsp;из-за рубежа: Глеб Архангельский, Алиса Кулоби Тестина и&nbsp;другие.</p></div>
-        <div class="rs-fact"><span class="rs-pill rs-pill--r">2013&nbsp;— Международные детские игры</span><p>PR-сопровождение VI&nbsp;Зимних Международных детских игр в&nbsp;Уфе под эгидой МОК: 800 детей из&nbsp;59&nbsp;городов и&nbsp;20&nbsp;стран.</p></div>
-        <div class="rs-fact rs-fact--fun"><span class="rs-pill rs-pill--k">Благотворительность</span><p>Автор проекта QOSH с&nbsp;ELLE и&nbsp;фондом «Мархамат»: более 3&nbsp;млн&nbsp;₽ на&nbsp;лечение детей</p></div>
-        <div class="rs-fact rs-fact--fun"><span class="rs-pill rs-pill--k">Фан-факт</span><p>Профессиональная теннисистка</p></div>
-      </div>
+    <h2 class="rs-h2 rs-h2--c" id="rs-facts-h">Факты о&nbsp;Регине</h2>
+    <div class="rs-orbit">
+      <img class="rs-orbit__ph" src="assets/regina-circle.webp" width="760" height="760" alt="Регина Штягина в белом костюме за рабочим столом" loading="lazy">
+      <div class="rs-orbit__facts"><div class="rs-fact"><span class="rs-pill rs-pill--r">Наставник первых лиц</span><p>Продвигает предпринимателей из&nbsp;списка Forbes и&nbsp;первых лиц компаний. Участница закрытого клуба Ed&nbsp;Global&nbsp;— предпринимателей с&nbsp;оборотом от&nbsp;60&nbsp;млн&nbsp;₽ в&nbsp;год.</p></div><div class="rs-fact"><span class="rs-pill rs-pill--r">Спикер федерального уровня</span><p>Участница ПМЭФ&nbsp;2024. Спикер «СберБизнеса» и&nbsp;федеральных конференций о&nbsp;предпринимательстве и&nbsp;личном бренде.</p></div><div class="rs-fact"><span class="rs-pill rs-pill--r">«Бизнес-Рост»</span><p>Организатор и&nbsp;спикер бизнес-практикума в&nbsp;Башкирском театре оперы и&nbsp;балета. Мастер-классы провели эксперты из&nbsp;Москвы и&nbsp;из-за рубежа: Глеб Архангельский, Алиса Кулоби Тестина и&nbsp;другие.</p></div><div class="rs-fact"><span class="rs-pill rs-pill--r">2013&nbsp;— Международные детские игры</span><p>PR-сопровождение VI&nbsp;Зимних Международных детских игр в&nbsp;Уфе под эгидой МОК: 800 детей из&nbsp;59&nbsp;городов и&nbsp;20&nbsp;стран.</p></div><div class="rs-fact"><span class="rs-pill rs-pill--r">Благотворительность</span><p>Автор проекта QOSH с&nbsp;ELLE и&nbsp;фондом «Мархамат»: более 3&nbsp;млн&nbsp;₽ на&nbsp;лечение детей</p></div><div class="rs-fact"><span class="rs-pill rs-pill--r">Фан-факт</span><p>Профессиональная теннисистка</p></div></div>
     </div>
+    <figure class="rs-stage"><video src="assets/stage2.mp4" poster="assets/stage-poster2.webp" autoplay muted loop playsinline preload="metadata" aria-label="«Бизнес-Рост»: встреча учеников и клиентов Академии PR и Личного бренда со всего мира, полный зал театра оперы и балета"></video><figcaption>«Бизнес-Рост»: встреча учеников и&nbsp;клиентов Академии PR и&nbsp;Личного бренда со&nbsp;всего мира в&nbsp;Башкирском театре оперы и&nbsp;балета</figcaption></figure>
   </div>
 </section>
 
