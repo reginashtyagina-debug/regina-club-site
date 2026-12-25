@@ -75,10 +75,15 @@ for c in CASES:
     det = '<div class="rs-case__more" hidden>%s</div><button type="button" class="rs-case__open" data-case-open>Развернуть кейс</button>' % inner
     tags = ('<span class="rs-case__tag">%s</span>' % " → ".join(c["prog"]) if c["prog"] else "") + '<span class="rs-case__tag rs-case__tag--o">Деловой клуб</span>'
     was = '<p class="rs-case__was"><b>Было:</b> %s</p>' % c["was"] if c["was"] else ""
-    cases_html += ('<article class="rs-case"><div class="rs-case__head"><img src="{{IMG:case-%s.webp}}" width="240" height="240" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p></div></div>'
-      '<div class="rs-case__tags">%s</div>'
-      '<div class="rs-case__box"><div class="rs-case__num">%s</div><div class="rs-case__lbl">%s</div><p class="rs-case__q">%s</p>%s<ul class="rs-case__res">%s</ul>%s%s</div></article>\n'
-      % (c["slug"], re.sub(r"&nbsp;"," ",c["name"]), c["name"], c["sub"], tags, c["num"], c["lbl"], c["q"], was, li(c["res"]), det, '<p class="rs-case__acc">%s</p>' % c["acc"] if c["acc"] else ""))
+    pill = re.sub(r"<[^>]+>", " ", c["num"]).replace("  ", " ").strip()
+    pill = re.sub(r"^× ", "×", pill).replace("№ ", "№")
+    acc = '<p class="rs-case__acc">%s</p>' % c["acc"] if c["acc"] else ""
+    cases_html += ('<article class="rs-case"><div class="rs-case__head"><img src="{{IMG:case-%s.webp}}" width="240" height="240" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p><span class="rs-case__pill">%s %s</span></div></div>'
+      '<p class="rs-case__q">%s</p>'
+      '<div class="rs-case__box"><b>Результат:</b><ul class="rs-case__res">%s</ul></div>'
+      '<div class="rs-case__more" hidden><div class="rs-case__tags">%s</div>%s%s%s</div>'
+      '<button type="button" class="rs-case__open" data-case-open>Развернуть кейс →</button></article>\n'
+      % (c["slug"], re.sub(r"&nbsp;"," ",c["name"]), c["name"], c["sub"], pill, c["lbl"], c["q"], li(c["res"]), tags, was, inner, acc))
 G, C, Z = "Годовое сопровождение", "Деловой клуб", "«От&nbsp;Анонима до&nbsp;Звезды»"
 REVS = [  # (файл, кто, программа, где)
   ("ig-disneymama", "Диляра Хафизова", G, "комментарий в&nbsp;соцсетях"),
@@ -99,7 +104,7 @@ def fig(r):
     progs = prog if isinstance(prog, list) else ([Z, G] if prog == G else [prog])
     return ('<figure class="rs-rev"><button type="button" class="rs-rev__f" data-zoom aria-label="Увеличить отзыв: %s"><img src="{{IMG:reviews/%s.webp}}" alt="Отзыв: %s, %s" loading="lazy"></button>'
             '<figcaption><b>%s</b><span class="rs-rev__progs">%s</span><span>%s</span></figcaption></figure>') % (who, f, who, re.sub("&nbsp;"," ",", ".join(progs)), who, "".join('<span class="rs-rev__prog">%s</span>' % x for x in progs), where)
-revs_html = '<div class="rs-revs">%s</div><div class="rs-revs rs-revs--more">%s</div>' % ("".join(fig(r) for r in REVS[:3]), "".join(fig(r) for r in REVS[3:]))
+revs_html = '<div class="rs-revs">%s</div>' % "".join(fig(r) for r in REVS)
 LOGOS = [("sber","Сбербанк"),("heineken","Heineken"),("megafon","МегаФон"),("gazprom","Газпром"),("bashneft","Башнефть"),("swarovski","Swarovski"),
          ("porsche","Porsche"),("disney","Disney"),("icg","ICG"),("domo","Domo Dizains"),("qosh","QOSH"),("marhamat","Мархамат")]
 logos_html = "".join('<li><img src="{{IMG:logos/%s.%s}}" alt="%s" loading="lazy"></li>' % (s, "svg" if s=="swarovski" else "webp", n) for s,n in LOGOS)
