@@ -31,15 +31,15 @@
 .rs .rs-btn i { display: grid; place-items: center; width: 38px; height: 38px; margin-left: -18px; border-radius: 50%; background: #fff; color: var(--red); font-style: normal; font-size: 18px; flex: none; }
 
 /* 1. Первый экран */
-.rs-hero { position: relative; height: 900px; background: linear-gradient(180deg, var(--sky2) 0%, var(--sky) 55%, var(--sky) 100%); }
+.rs-hero { position: relative; height: 920px; background: linear-gradient(180deg, var(--sky2) 0%, var(--sky) 55%, var(--sky) 100%); }
 .rs-nav { position: absolute; z-index: 6; top: 22px; right: max(40px, calc(50% - 580px)); display: flex; gap: 4px; padding: 5px; border-radius: 30px; background: #fff; }
 .rs-nav a { padding: 10px 22px; border-radius: 24px; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #000; }
 .rs-nav a:first-child { color: #fff; }
 .rs-nav a:first-child { background: var(--red); }
 .rs-logo { position: absolute; z-index: 1; left: 50%; top: 58px; width: calc(100% + 90px); max-width: none; transform: translateX(-50%); }
-.rs-clouds-a { position: absolute; z-index: 1; left: 50%; top: 410px; width: 1100px; transform: translateX(-38%); }
+.rs-clouds-a { position: absolute; z-index: 1; left: 50%; top: 430px; width: 1250px; transform: translateX(-50%); }
 .rs-clouds-b { position: absolute; z-index: 1; left: -8%; bottom: -120px; width: 760px; opacity: .9; }
-.rs-apple { position: absolute; z-index: 3; left: 50%; bottom: -110px; width: 1060px; transform: translateX(-62%); }
+.rs-apple { position: absolute; z-index: 3; left: calc(50% - 855px); bottom: -60px; width: 980px; }
 .rs-cta { position: absolute; z-index: 8; left: max(40px, calc(50% - 580px)); top: 378px; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; padding: 10px 26px 10px 10px; border-radius: 44px; background: #fff; }
 .rs .rs-cta .rs-btn { height: 62px; padding: 0 30px; font-size: 16px; }
 .rs .rs-cta .rs-btn--w { background: var(--grey); color: #000; }
@@ -50,7 +50,7 @@
 .rs-plate img { position: absolute; right: 4px; bottom: 0; width: 176px; }
 
 /* 2. Цифры */
-.rs-nums { position: relative; z-index: 7; margin-top: -150px; }
+.rs-nums { position: relative; z-index: 7; margin-top: -110px; }
 .rs-nums__box { display: grid; grid-template-columns: .85fr 1.3fr .85fr; gap: 20px; padding: 24px; border-radius: 30px; background: #fff; }
 .rs-num { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; padding: 26px 28px; border-radius: 22px; overflow: hidden; }
 .rs-num b { display: flex; white-space: nowrap; align-items: flex-start; font-weight: 700; font-size: 76px; line-height: .9; letter-spacing: -.01em; }
@@ -156,9 +156,9 @@
   .rs-plate { position: relative; right: 0; top: 0; width: auto; margin-top: 22px; padding: 20px 150px 20px 20px; }
   .rs-plate h1 { font-size: 22px; }
   .rs-plate img { width: 150px; }
-  .rs-scene { position: relative; height: 250px; margin: 0 -16px; }
-  .rs-apple { width: 520px; bottom: -60px; transform: translateX(-50%); }
-  .rs-clouds-a { top: 150px; width: 640px; transform: translateX(-50%); }
+  .rs-scene { position: relative; height: 320px; margin: -40px -16px 0; }
+  .rs .rs-apple { width: 640px; max-width: none; left: calc(50% - 470px); bottom: -30px; }
+  .rs-clouds-a { top: 90px; width: 700px; transform: translateX(-50%); }
   .rs-clouds-b { display: none; }
   .rs-fly { width: 170px; right: -10px; top: -30px; }
   .rs-sticky { padding: 10px 12px; } .rs-sticky nav a { padding: 8px 12px; font-size: 11px; } .rs-sticky .rs-btn { display: none; }
