@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Страница «Спасибо» после формы «Карта продвижения 2027–2028»: собирает karta/preview.html.
+"""Страница «Спасибо» после формы «Тренды продвижения 2027–28»: собирает karta/preview.html.
     python3 tools/build-karta.py
 """
 import os, pathlib, re
@@ -15,7 +15,7 @@ out = re.sub(r"\{\{IMG:([^}]+)\}\}", r"../home/assets/\1", out)
 assert "{{" not in out
 css = os.environ.get("TILDA_FONTS_CSS")
 head = '<link rel="stylesheet" href="file://%s">' % css if css else ""
-(ROOT / "karta" / "preview.html").write_text('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Карта продвижения 2027–2028 — спасибо</title><style>body{margin:0}</style>' + head + '</head><body>' + out + '</body></html>', encoding="utf-8")
+(ROOT / "karta" / "preview.html").write_text('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Тренды продвижения 2027–28 — спасибо</title><style>body{margin:0}</style>' + head + '</head><body>' + out + '</body></html>', encoding="utf-8")
 print("karta/preview.html собран")
 
 # Версия для GetCourse: один HTML-блок, картинки встроены, шрифт Jost из Google Fonts
